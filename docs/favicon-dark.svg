@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<title>Directed production network</title>
+<style>.node{stroke:#e2e8f0}.edge{stroke:#a0adc1}.accent{stroke:#8a9bff}.head{fill:#a0adc1}.bluehead,.dot{fill:#8a9bff}</style>
+<g fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="edge" d="M 80.485 21.055 A 46 46 0 0 1 90.385 26.319"/>
+<path class="edge" d="M 109.434 56.804 A 46 46 0 0 1 109.825 68.009"/>
+<path class="edge" d="M 92.949 99.749 A 46 46 0 0 1 83.440 105.690"/>
+<path class="edge" d="M 47.515 106.945 A 46 46 0 0 1 37.615 101.681"/>
+<path class="edge" d="M 18.566 71.196 A 46 46 0 0 1 18.175 59.991"/>
+<path class="accent" d="M 35.051 28.251 A 46 46 0 0 1 44.560 22.310"/>
+<path class="edge" d="M 65.000 35.000 Q 70.000 64.000 65.940 89.052"/>
+<path class="edge" d="M 87.800 80.000 Q 62.000 67.000 41.022 51.570"/>
+</g>
+<path class="head" d="M 92.949 28.251 L 82.123 26.047 L 88.542 18.121 Z"/>
+<path class="head" d="M 109.434 71.196 L 105.930 60.719 L 116.004 62.314 Z"/>
+<path class="head" d="M 80.485 106.945 L 87.806 98.671 L 91.462 108.194 Z"/>
+<path class="head" d="M 35.051 99.749 L 45.877 101.953 L 39.458 109.879 Z"/>
+<path class="head" d="M 18.566 56.804 L 22.070 67.281 L 11.996 65.686 Z"/>
+<path class="bluehead" d="M 47.515 21.055 L 40.194 29.329 L 36.538 19.806 Z"/>
+<path class="head" d="M 65.300 93.000 L 61.834 82.510 L 71.902 84.142 Z"/>
+<path class="head" d="M 37.800 49.200 L 48.716 50.898 L 42.673 59.115 Z"/>
+<g fill="none" stroke-width="5.4">
+<circle class="node" cx="64.000" cy="18.000" r="12.8"/>
+<circle class="node" cx="103.837" cy="41.000" r="12.8"/>
+<circle class="node" cx="103.837" cy="87.000" r="12.8"/>
+<circle class="node" cx="64.000" cy="110.000" r="12.8"/>
+<circle class="node" cx="24.163" cy="87.000" r="12.8"/>
+<circle class="node" cx="24.163" cy="41.000" r="12.8"/>
+</g>
+<circle class="dot" cx="103.837" cy="41.000" r="5.7"/>
+<circle class="dot" cx="24.163" cy="41.000" r="5.7"/>
+</svg>

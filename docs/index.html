@@ -7,12 +7,11 @@
 <title>Can a year of production always be completed? CS 292, second draft</title>
 <meta name="description" content="Second draft: the 2018 Philippine Supply and Use Tables simulated as a Petri net, one batch at a time. How much opening stock completes every year, and do the completed years share an order of industries?">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/opsz.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.2/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.2/wght-italic.css">
 <style>
 
-/* Design: slides that fill the screen and snap. Titles in Newsreader, text and figures in Source Sans 3.
+/* Design: slides that fill the screen and snap. One family, Source Sans 3, for titles, text and figures.
    Color keeps one meaning on every slide: indigo = a batch that ran (darker = later in the year),
    vermilion = waiting or stopped, teal = imports, amber = 240 sectors (only where 80 and 240 sectors are compared). */
 :root {
@@ -36,7 +35,6 @@
   --good: #12863A;
   --critical: #C8372D;
   --ramp: #bcd3ff #a3c0ff #8dadff #7a9aff #6988ff #5c77f1 #5067db #4759c1 #3e4da4 #364184 #2e3763 #252b49;
-  --serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --hh: 52px;
   --foot: 44px;
@@ -82,7 +80,7 @@ button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 .num { font-variant-numeric: tabular-nums; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-h1, h2 { font-family: var(--serif); font-weight: 560; color: var(--ink); letter-spacing: -0.008em; text-wrap: balance; font-variant-numeric: lining-nums; }
+h1, h2 { font-family: var(--sans); font-weight: 650; color: var(--ink); letter-spacing: -0.012em; text-wrap: balance; font-variant-numeric: lining-nums; }
 h2 { font-size: 2.05rem; line-height: 1.1; margin: 0 0 .55em; max-width: 30ch; }
 .step h2, .two-col h2 { font-size: 1.72rem; max-width: none; }
 h3 { font-family: var(--sans); font-size: 1.04rem; line-height: 1.3; font-weight: 650; margin: 0 0 .3em; color: var(--ink); }
@@ -102,7 +100,7 @@ header.top {
   border-bottom: 1px solid var(--rule);
 }
 header.top .bar { height: 100%; display: flex; align-items: center; gap: 22px; padding: 0 var(--gx); max-width: calc(var(--maxw) + 2 * var(--gx)); margin: 0 auto; }
-.brand { font-family: var(--serif); font-weight: 600; font-size: 17px; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.brand { font-family: var(--sans); font-weight: 650; font-size: 17px; white-space: nowrap; color: var(--ink); text-decoration: none; }
 nav.toc { display: flex; gap: 2px; margin-left: auto; font-size: 14.5px; }
 nav.toc a { color: var(--muted); text-decoration: none; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
 nav.toc a:hover { color: var(--ink); background: var(--band); }
@@ -211,10 +209,10 @@ svg text { font-family: var(--sans); }
 
 /* ---------- title slide ---------- */
 .hero .inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4.4vw, 76px); align-items: center; align-content: center; }
-.hero h1 { font-size: 3.3rem; line-height: 1.02; letter-spacing: -0.014em; margin: 0 0 .42em; max-width: 13em; font-weight: 540; }
+.hero h1 { font-size: 3.65rem; line-height: 1.02; letter-spacing: -0.014em; margin: 0 0 .42em; max-width: 13em; font-weight: 700; }
 .hero .lede { margin-bottom: 1em; }
 .questions { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; margin: 0 0 1.2em; max-width: 60ch; }
-.questions dt { font-family: var(--serif); font-weight: 600; font-size: 1.08rem; color: var(--ink); white-space: nowrap; }
+.questions dt { font-family: var(--sans); font-weight: 600; font-size: 1.08rem; color: var(--ink); white-space: nowrap; }
 .questions dd { margin: 0; }
 .byline { font-size: .86rem; color: var(--muted); line-height: 1.45; border-left: 3px solid var(--blue); padding-left: 14px; }
 .byline p { margin: 0; color: var(--muted); max-width: none; }
@@ -226,13 +224,15 @@ svg text { font-family: var(--sans); }
 .hero-cap b { color: var(--orange); font-weight: 650; }
 
 /* ---------- findings ---------- */
-.findings { display: grid; grid-template-columns: minmax(9em, 13em) minmax(0, 66ch); column-gap: clamp(20px, 2.8vw, 44px); margin: 6px 0 0; }
-.findings > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; border-top: 1px solid var(--rule); padding: clamp(6px, 1.5vh, 16px) 0; }
-.findings dt { font-size: .86rem; color: var(--muted); font-weight: 600; line-height: 1.35; }
-.findings dd { margin: 0; font-size: 1.04rem; }
-.findings dd b { font-family: var(--serif); font-weight: 600; font-size: 1.12em; }
+.findings { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(9em, 14em) minmax(0, 1fr) max-content; grid-auto-rows: minmax(min-content, 1fr); column-gap: clamp(20px, 3vw, 56px); margin: 4px 0 0; }
+.findings > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; align-content: center; border-top: 1px solid var(--rule); padding: clamp(6px, 1.4vh, 16px) 0; }
+.findings > div:last-child { border-bottom: 1px solid var(--rule); }
+.findings dt { font-size: .95rem; color: var(--muted); font-weight: 600; line-height: 1.35; }
+.findings dd { margin: 0; font-size: 1.2rem; line-height: 1.45; }
+.findings dd b { font-family: var(--sans); font-weight: 700; font-size: 1.06em; }
 .sref { font-size: .8em; color: var(--muted); white-space: nowrap; }
-.findings .sref { margin-left: 6px; }
+.findings dd.ref { font-size: .95rem; text-align: right; }
+.findings .sref { font-size: 1em; }
 
 /* ---------- supply and use bars ---------- */
 .su { display: grid; gap: 12px; }
@@ -240,7 +240,7 @@ svg text { font-family: var(--sans); }
 .su-row > b { font-weight: 650; font-size: .95rem; }
 .su-bar { display: flex; gap: 2px; height: 3.4em; }
 .su-seg { border-radius: 6px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; min-width: 0; overflow: hidden; }
-.su-seg .v { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink); }
+.su-seg .v { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink); }
 .su-seg .l { font-size: .76rem; line-height: 1.2; color: var(--ink-2); }
 .seg-made { background: color-mix(in srgb, var(--blue) 22%, var(--sheet)); }
 .seg-imp { background: color-mix(in srgb, var(--aqua) 24%, var(--sheet)); }
@@ -259,7 +259,7 @@ svg text { font-family: var(--sans); }
 .su-part { display: flex; align-items: center; gap: 12px; min-height: 0; }
 .su-fill { align-self: stretch; flex: 0 0 42%; border-radius: 5px; }
 .su-lab { display: flex; flex-direction: column; line-height: 1.22; min-width: 0; }
-.su-lab .v { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.su-lab .v { font-family: var(--sans); font-weight: 600; font-size: 1.12rem; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 .su-lab .l { font-size: .78rem; color: var(--ink-2); }
 
 /* ---------- the year plan as a workflow net ---------- */
@@ -358,7 +358,7 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
 .log { font-size: .76rem; color: var(--muted); min-height: 1.2em; overflow-wrap: anywhere; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
 .facts > div { background: var(--sheet); padding: 7px 10px; }
-.facts .fv { font-family: var(--serif); font-weight: 600; font-size: 1rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink); }
+.facts .fv { font-family: var(--sans); font-weight: 600; font-size: 1rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--ink); }
 .facts .fl { font-size: .72rem; color: var(--muted); line-height: 1.25; }
 .facts > div.hl { background: var(--blue-soft); }
 
@@ -491,8 +491,9 @@ table.t.cmp-table td:first-child { white-space: normal; color: var(--ink); width
   .toy-panel { gap: 6px; }
   .hide-short { display: none !important; }
   table.t th, table.t td { padding-top: 3px; padding-bottom: 3px; }
-  .hero h1 { font-size: 2.8rem; }
+  .hero h1 { font-size: 3.05rem; }
   .findings > div { padding: 5px 0; }
+  .findings dd { font-size: 1.06rem; }
   .terms { row-gap: 8px; }
   .term dd { font-size: .82rem; line-height: 1.36; }
   .two-col.wide-text { grid-template-columns: minmax(0, 1.36fr) minmax(0, .86fr); }
@@ -512,7 +513,7 @@ table.t.cmp-table td:first-child { white-space: normal; color: var(--ink); width
   .mx-cell .b { height: 6px; }
   h2 { font-size: 1.85rem; margin-bottom: .4em; }
   .step h2, .two-col h2 { font-size: 1.55rem; }
-  .hero h1 { font-size: 2.45rem; }
+  .hero h1 { font-size: 2.65rem; }
   .hero .lede { font-size: .98rem; margin-bottom: .7em; }
   .questions { margin-bottom: .8em; }
   .questions dd { font-size: .95rem; line-height: 1.45; }
@@ -540,6 +541,7 @@ table.t.cmp-table td:first-child { white-space: normal; color: var(--ink); width
   .su-v { height: 46svh; }
   .text.flow .art.grow { height: 30svh; }
   .findings > div { grid-template-columns: minmax(0, 1fr); }
+  .findings dd.ref { text-align: left; }
   .grow { flex: none; }
   .chart-fit { display: block; }
   .art.grow, .col > .art { height: 34svh; max-height: none; }
@@ -577,8 +579,10 @@ table.t.cmp-table td:first-child { white-space: normal; color: var(--ink); width
 }
 
 </style>
-<link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="./favicon-sut.png?v=20261208">
+<link rel="icon" href="./favicon.ico?v=20261208b" sizes="any">
+<link rel="icon" type="image/png" sizes="128x128" href="./favicon-light.png?v=20261208b" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="128x128" href="./favicon-dark.png?v=20261208b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=20261208b">
 </head>
 <body>
 <a class="sr" href="#findings">Skip to the findings</a>
@@ -634,12 +638,12 @@ table.t.cmp-table td:first-child { white-space: normal; color: var(--ink); width
   <div class="inner">
     <h2>Findings</h2>
     <dl class="findings">
-      <div><dt>Question 1</dt><dd>None of 1,000 new simulated years stopped with <b>26.14 weeks</b> of input use as opening stock, worth 9.19 trillion pesos. <a class="sref" href="#q1"></a></dd></div>
-      <div><dt>Stock and completion</dt><dd>With 9 weeks of stock, <b>91.9%</b> of the years are completed; with 13 weeks, <b>85.0%</b>. The cause is one product, steam. <a class="sref" href="#steam"></a></dd></div>
-      <div><dt>Question 2 at 26.14 weeks</dt><dd>Industries almost never wait, and none of the <b>3,160</b> pairs of industries has an order. <a class="sref" href="#wstar"></a></dd></div>
-      <div><dt>Question 2 at 9 weeks</dt><dd><b>4 of the 80</b> industries fire clearly earlier or later than in the reference years. Three are late because they wait; one is early only because of which years are completed. <a class="sref" href="#order9"></a></dd></div>
-      <div><dt>Links of waiting</dt><dd>Where waiting is common, the industry waited for is usually more upstream: <b>70%</b> of the 109 links at 4 weeks. The timing of the year does not follow this order. <a class="sref" href="#agree"></a></dd></div>
-      <div><dt>240 sectors</dt><dd>The stock found is <b>26.42 weeks</b>. Fewer years are completed at low stocks, and the other results hold, except the lower completion at 13 weeks than at 9. <a class="sref" href="#s240"></a></dd></div>
+      <div><dt>Question 1</dt><dd>None of 1,000 new simulated years stopped with <b>26.14 weeks</b> of input use as opening stock, worth 9.19 trillion pesos.</dd><dd class="ref"><a class="sref" href="#q1"></a></dd></div>
+      <div><dt>Stock and completion</dt><dd>With 9 weeks of stock, <b>91.9%</b> of the years are completed; with 13 weeks, <b>85.0%</b>. The cause is one product, steam.</dd><dd class="ref"><a class="sref" href="#steam"></a></dd></div>
+      <div><dt>Question 2 at 26.14 weeks</dt><dd>Industries almost never wait, and none of the <b>3,160</b> pairs of industries has an order.</dd><dd class="ref"><a class="sref" href="#wstar"></a></dd></div>
+      <div><dt>Question 2 at 9 weeks</dt><dd><b>4 of the 80</b> industries fire clearly earlier or later than in the reference years. Three are late because they wait; one is early only because of which years are completed.</dd><dd class="ref"><a class="sref" href="#order9"></a></dd></div>
+      <div><dt>Links of waiting</dt><dd>Where waiting is common, the industry waited for is usually more upstream: <b>70%</b> of the 109 links at 4 weeks. The timing of the year does not follow this order.</dd><dd class="ref"><a class="sref" href="#agree"></a></dd></div>
+      <div><dt>240 sectors</dt><dd>The stock found is <b>26.42 weeks</b>. Fewer years are completed at low stocks, and the other results hold, except the lower completion at 13 weeks than at 9.</dd><dd class="ref"><a class="sref" href="#s240"></a></dd></div>
     </dl>
   </div>
   <footer class="foot"><p class="cite">Paper, Sections 1 and 12</p><span class="pno"></span></footer>
