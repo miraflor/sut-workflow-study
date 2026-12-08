@@ -3,7 +3,8 @@
 Part 1. Runs (paper, Section 6), for each number of batches in settings.BATCHES.
 
   1a. Table 2 (Question 1): for each opening stock in GRID (in weeks of use),
-      simulate GRID_RUNS years and count how many finish.
+      simulate GRID_RUNS years and count how many finish. At the stocks in
+      WAIT_STOCKS, the order of firings of these years is saved, for Part 3.
   1b. Search (Question 1): starts between the largest grid stock where some year
       stopped and the next grid stock up, and halves that interval SEARCH_STEPS
       times. More stock can make some orders fail (paper, Section 2), so the
@@ -12,11 +13,15 @@ Part 1. Runs (paper, Section 6), for each number of batches in settings.BATCHES.
       above the largest stock tried at which some year stopped. Every stock
       tried at w* or above completed all of its years.
   1c. Firing logs (for Question 2): simulate PATH_RUNS years at the stock found
-      by the search (or at LOG_STOCK), and REFERENCE_RUNS years at 52 weeks of
-      stock (the whole year's use), where no batch ever has to wait. For every year, save the order in
-      which the batches fired.
+      by the search, PATH_RUNS years at LOG_STOCK (if given), and REFERENCE_RUNS
+      years at 52 weeks of stock (the whole year's use), where no batch ever has
+      to wait. For every year, save the order in which the batches fired.
 
-Saved in settings.OUT: table2.csv, search.csv, chosen_stock.csv and paths/.
+Saved in settings.OUT: table2.csv, search.csv, chosen_stock.csv and paths/:
+  paths/batches{N}_chosen       firing logs at the stock found by the search (w*)
+  paths/batches{N}_stock{w}     firing logs at LOG_STOCK = w weeks
+  paths/batches{N}_reference    firing logs at 52 weeks
+  paths/batches{N}_grid{w}      the years of Table 2 at w weeks (for the stocks in WAIT_STOCKS)
 """
 import json
 
@@ -38,27 +43,53 @@ def wilson(k, n, z=1.96):
     return max(0.0, mid - half), min(1.0, mid + half)
 
 
+def start_log_folder(folder, sut, plan, weeks, runs, years_per_file, part):
+    """Prepare a folder for firing logs: remove the files of an earlier run, and
+    write transitions.csv (what each transition number means) and info.json (the
+    settings of the run). `part` is the part of the study whose random streams
+    make the years (1 = Table 2, 3 = firing logs)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("part_*.npz"):           # remove files from an earlier run
+        old.unlink()
+    n_industries = sut.n_industries
+    with open(folder / "transitions.csv", "w", encoding="utf-8") as fh:
+        fh.write("transition,kind,code,name\n")
+        for j in range(n_industries):
+            fh.write(f'{j},industry,{sut.industry_codes[j]},"{sut.industry_names[j]}"\n')
+        for t, i in enumerate(plan["imported"]):
+            fh.write(f'{n_industries + t},import,{sut.product_codes[i]},"{sut.product_names[i]}"\n')
+    info = dict(batches=plan["N"], weeks=weeks, runs=runs, years_per_file=years_per_file, part=part,
+                seed=settings.SEED, stock_trillion_pesos=pesos(plan, opening_stock(plan, weeks)) / 1e6,
+                firings_in_finished_year=plan["total"], data_sha256=fingerprint(sut))
+    (folder / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+
+
 def part1_runs(sut, only_logs=False):
     """Part 1. With only_logs=True, only the firing logs (1c) are made, at the
-    stocks given in settings.LOG_STOCK."""
+    stocks given in settings.LOG_STOCK (and at 52 weeks, the reference)."""
     OUT = settings.OUT
-    n_industries = sut.n_industries
     table, search, chosen = [], [], []
     for N in settings.BATCHES:
         plan = build_plan(sut, N, settings.D)
         print(f"\n=== Part 1, {N} batches: {plan['total']:,} firings in a finished year")
 
+        log_sets = []                                   # (folder name, stock in weeks, years) for 1c
         if only_logs:
             if N not in settings.LOG_STOCK:
                 print(f"   No stock for {N} batches in LOG_STOCK: skipped.")
                 continue
-            log_weeks = settings.LOG_STOCK[N]
         else:
             # --- 1a. Table 2: the share of years that finish, for every grid stock.
+            # At the stocks in WAIT_STOCKS, the order of firings is saved (for Part 3).
+            # Saving does not change the years: each block keeps its own random stream.
             GRID, GRID_RUNS = settings.GRID, settings.GRID_RUNS
             stopped = {}
             for weeks in GRID:
-                fin, firings, blocked = run_stock(plan, weeks, 1, GRID_RUNS, settings.BLOCK)
+                folder = None
+                if weeks in settings.WAIT_STOCKS:
+                    folder = OUT / "paths" / f"batches{N}_grid{weeks:g}"
+                    start_log_folder(folder, sut, plan, weeks, GRID_RUNS, settings.BLOCK, 1)
+                fin, firings, blocked = run_stock(plan, weeks, 1, GRID_RUNS, settings.BLOCK, folder)
                 stopped[weeks] = GRID_RUNS - fin
                 low, high = wilson(fin, GRID_RUNS)
                 table.append(dict(batches=N, weeks=float(weeks),
@@ -90,29 +121,19 @@ def part1_runs(sut, only_logs=False):
             chosen.append(dict(batches=N, weeks=hi, stock_trillion_pesos=stock, largest_weeks_with_a_stop=lo,
                                check_runs=0, check_runs_stopped=0))
             print(f"   Chosen stock: {hi:g} weeks ({stock:.3f} trillion pesos)")
-            log_weeks = settings.LOG_STOCK.get(N, hi)   # LOG_STOCK, if given, replaces the search result
+            log_sets.append(("chosen", hi, settings.PATH_RUNS))
 
-        # --- 1c. Firing logs at the chosen stock, and at 52 weeks for reference.
-        for name, weeks, runs in [("chosen", log_weeks, settings.PATH_RUNS),
-                                  ("reference", 52.0, settings.REFERENCE_RUNS)]:
+        # --- 1c. Firing logs at the chosen stock, at LOG_STOCK (if given), and at 52 weeks for reference.
+        if N in settings.LOG_STOCK:
+            log_sets.append((f"stock{settings.LOG_STOCK[N]:g}", settings.LOG_STOCK[N], settings.PATH_RUNS))
+        log_sets.append(("reference", 52.0, settings.REFERENCE_RUNS))
+        for name, weeks, runs in log_sets:
             if runs == 0:
                 continue
             folder = OUT / "paths" / f"batches{N}_{name}"
-            folder.mkdir(parents=True, exist_ok=True)
-            for old in folder.glob("part_*.npz"):   # remove files from an earlier run
-                old.unlink()
-            with open(folder / "transitions.csv", "w", encoding="utf-8") as fh:
-                fh.write("transition,kind,code,name\n")
-                for j in range(n_industries):
-                    fh.write(f'{j},industry,{sut.industry_codes[j]},"{sut.industry_names[j]}"\n')
-                for t, i in enumerate(plan["imported"]):
-                    fh.write(f'{n_industries + t},import,{sut.product_codes[i]},"{sut.product_names[i]}"\n')
-            info = dict(batches=N, weeks=weeks, runs=runs, years_per_file=settings.FILE_RUNS, seed=settings.SEED,
-                        stock_trillion_pesos=pesos(plan, opening_stock(plan, weeks)) / 1e6,
-                        firings_in_finished_year=plan["total"], data_sha256=fingerprint(sut))
-            (folder / "info.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+            start_log_folder(folder, sut, plan, weeks, runs, settings.FILE_RUNS, 3)
             fin, firings, blocked = run_stock(plan, weeks, 3, runs, settings.FILE_RUNS, folder)
-            if name == "chosen" and not only_logs and weeks == chosen[-1]["weeks"]:
+            if name == "chosen":
                 # w* was chosen because its search runs had no stop, so those runs cannot
                 # test it. The firing-log years are new runs at w*: if none of them stops,
                 # the chance that a random year stops at w* is below 3 / runs (95% confidence).

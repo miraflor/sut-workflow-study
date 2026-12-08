@@ -53,20 +53,24 @@ def test_80_sectors_add_up():
 # --- Whole-number units and opening stock (paper, Section 5, Table 3) -------
 
 def test_rounding_table():
-    """The numbers of the paper's table 'Effect of rounding to whole units'."""
-    for N, lost, value_share, largest in [(12, 70, 4.5e-8, 1.2e11), (52, 72, 6.5e-8, 5.4e10)]:
-        plan = build_plan(SUT, N, settings.D)
+    """The numbers of the paper's table 'Effect of rounding to whole units' (80 sectors, 52 batches),
+    and the same numbers for 240 sectors (12 and 52 batches)."""
+    sut80 = load_tables(settings.FOLDER / "data" / "tables80")
+    for sut, N, links, lost, value_share, largest, imported in [
+            (sut80, 52, 2696, 22, 3.6e-8, 5.7e9, 67),
+            (SUT, 12, 12507, 70, 4.5e-8, 1.2e11, 218), (SUT, 52, 12507, 72, 6.5e-8, 5.4e10, 218)]:
+        plan = build_plan(sut, N, settings.D)
         A = plan["A"]
         B = plan["change"].T + A                              # outputs per batch
-        zero = (SUT.U > 0) & (A == 0)                         # input links that round to zero
-        assert zero.sum() == lost
-        assert round(100 * SUT.U[zero].sum() / SUT.U.sum(), 9) == value_share     # in percent
-        assert not ((SUT.V > 0) & (B == 0)).any()             # no output link lost
-        assert not ((SUT.M > 0) & (plan["m"] == 0)).any()     # no import delivery lost
+        zero = (sut.U > 0) & (A == 0)                         # input links that round to zero
+        assert (sut.U > 0).sum() == links and zero.sum() == lost
+        assert round(100 * sut.U[zero].sum() / sut.U.sum(), 9) == value_share     # in percent
+        assert not ((sut.V > 0) & (B == 0)).any()             # no output link lost
+        assert not ((sut.M > 0) & (plan["m"] == 0)).any()     # no import delivery lost
         assert (A.sum(axis=0) > 0).all()                      # no industry lost all its inputs
         assert (plan["f_tilde"] >= 0).all()                   # no negative final demand
         assert float(f"{max(A.max(), B.max(), plan['m'].max()):.1e}") == largest
-        assert plan["total"] == N * (240 + 218)               # 5,496 and 23,816 firings
+        assert plan["total"] == N * (sut.n_industries + imported)   # 7,644 firings with 80 sectors and 52 batches
 
 
 def test_opening_stock_in_pesos():
@@ -209,15 +213,105 @@ def test_order_found_only_when_present():
     assert not any(b == 0 for a, b in found)                          # no link into industry 0
 
 
+# --- Waits and stops (paper, Section 9) --------------------------------------
+
+def test_replay_finds_every_wait():
+    """The replay of saved years finds the same waiting steps as the simulation, and its
+    spells cover exactly the steps at which each industry waits, checked step by step from scratch."""
+    from waits import replay_year
+    sut80 = load_tables(settings.FOLDER / "data" / "tables80")
+    plan = build_plan(sut80, 12, settings.D)
+    A, n, z0 = plan["A"], sut80.n_industries, opening_stock(plan, 9)
+    rng = np.random.default_rng(5)
+    stopped = 0
+    for _ in range(6):
+        order = np.full(plan["total"], -1, dtype=np.int16)
+        finished, steps, blocked = simulate_year(plan, z0, rng, order)
+        stopped += not finished
+        res = replay_year(plan, z0, order, steps)
+        assert res["blocked"] == blocked and res["finished"] == finished
+        z, left = z0.copy(), np.full(n, plan["N"])
+        waits = np.zeros((steps, n), dtype=bool)         # waits[s, j]: industry j waits at step s
+        for s in range(steps):
+            waits[s] = (z[:, None] < A).any(axis=0) & (left > 0)
+            if order[s] < n:
+                z += plan["change"][order[s]]
+                left[order[s]] -= 1
+            else:
+                i = plan["imported"][order[s] - n]
+                z[i] += plan["m"][i]
+        from_spells = np.zeros((steps, n), dtype=bool)
+        for j, batch, began, _, _, ended, _, _ in res["spells"]:
+            from_spells[began + 1:(steps if ended < 0 else ended + 1), j] = True
+            assert batch == (order[:began + 1] == j).sum() + 1          # the batch it waits to run
+        assert np.array_equal(waits, from_spells)
+    assert stopped > 0                                       # the check also covers stopped years
+
+
+def test_what_holds_a_stopped_year():
+    """Order B of the small example (Factory, Factory) stops: Farming and the Power plant wait
+    for each other's products (crops and power), and the Factory waits for them. And an industry
+    that needs more of its own product than the stock holds waits for its own product."""
+    from waits import replay_year, what_holds
+    plan = toy_plan()
+    order = np.array([1, 1] + [-1] * 7, dtype=np.int16)
+    res = replay_year(plan, np.array([4, 4, 5]), order, 2)
+    assert not res["finished"] and len(res["spells"]) == 3
+    stuck, holds = what_holds(plan, res["batches_left"], res["lacks"])
+    assert stuck == [0, 1, 2]
+    assert holds == [("several products", [0, 2], [0, 2])]
+    one = dict(N=2, A=np.array([[2]]), m=np.zeros(1, dtype=np.int64), imported=np.array([], dtype=np.int64),
+               f_tilde=np.array([1]), change=np.array([[1]]), changed=[np.array([0])], total=2)
+    res = replay_year(one, np.array([1]), np.array([-1, -1], dtype=np.int16), 0)
+    assert what_holds(one, res["batches_left"], res["lacks"]) == ([0], [("own product", [0], [0])])
+
+
+def test_groups_and_levels():
+    """1 and 2 wait for each other (one group); 0 waits for 1; 3 waits for 0; 4 has no link."""
+    from waits import groups_and_levels
+    group, level = groups_and_levels(5, [(0, 1), (1, 2), (2, 1), (3, 0)])
+    assert group[1] == group[2] and len({group[0], group[1], group[3], group[4]}) == 4
+    assert list(level) == [1, 0, 0, 2, 0]
+
+
+def test_orders_from_the_table():
+    """Upstreamness and the triangular order on made-up tables."""
+    from data import SUT as Tables
+    from waits import industry_flows, triangular_order, upstreamness
+    # Industry 1 uses all of product 0 (made by industry 0); product 1 goes to final demand.
+    chain = Tables(V=np.diag([10.0, 10.0]), U=np.array([[0.0, 10.0], [0.0, 0.0]]), M=np.zeros(2),
+                   product_codes=["1", "2"], product_names=["a", "b"], industry_codes=["1", "2"],
+                   industry_names=["A", "B"])
+    assert np.allclose(upstreamness(chain), [2.0, 1.0])
+    assert np.allclose(industry_flows(chain), [[0.0, 10.0], [0.0, 0.0]])
+    # Flows only go forward along the order 2, 0, 3, 1: the search finds it from a scrambled start.
+    Z = np.zeros((4, 4))
+    true_order = [2, 0, 3, 1]
+    for a in range(4):
+        for b in range(a + 1, 4):
+            Z[true_order[a], true_order[b]] = 1.0 + a + b
+    position, forward = triangular_order(Z, [[1, 3, 0, 2]])
+    assert forward == 1.0 and list(np.argsort(position)) == true_order
+
+
+def test_window_lateness():
+    """Over a whole finished year, the window value is the average moment minus (1 + 1/K)."""
+    from firing_stats import window_lateness
+    logs = np.array([[0, 2, 1, 1, 0, 2]])
+    moments = firing_moments(logs, N=2, n_industries=2)
+    assert np.allclose(window_lateness(logs, 6, 2, 2)[0], moments[0].mean(axis=1) - (1 + 1 / 6))
+
+
 # --- A very small run of the whole study -------------------------------------
 
 def test_small_study_runs():
-    """Part 1 and Part 2 with very small settings, in a temporary folder."""
+    """Part 1, Part 2 and Part 3 with very small settings, in a temporary folder."""
     from part1_runs import part1_runs
     from part2_analysis import part2_analysis
+    from part3_waits import part3_waits
     # 12 batches to be quick; LOG_STOCK = 26 weeks, so that enough of the 12 saved years finish for Part 2.
     small = dict(BATCHES=[12], GRID=[13, 52], GRID_RUNS=4, SEARCH_RUNS=4, SEARCH_STEPS=1, PATH_RUNS=12,
-                 REFERENCE_RUNS=12, BLOCK=2, FILE_RUNS=6, CORES=2, LOG_STOCK={12: 26.0})
+                 REFERENCE_RUNS=12, BLOCK=2, FILE_RUNS=6, CORES=2, LOG_STOCK={12: 26.0}, WAIT_STOCKS=[13])
     saved = {name: getattr(settings, name) for name in list(small) + ["OUT"]}
     folder = Path(tempfile.mkdtemp())
     try:
@@ -226,9 +320,38 @@ def test_small_study_runs():
         settings.OUT = folder
         part1_runs(SUT)
         part2_analysis(SUT)
+        part3_waits(SUT)
         for file in ["table2.csv", "search.csv", "chosen_stock.csv",
-                     "analysis_batches12/summary.txt", "analysis_batches12/sequence.csv"]:
+                     "analysis_batches12_stock26/summary.txt", "analysis_batches12_stock26/sequence.csv",
+                     "waits/summary.csv", "waits/table_orders.csv", "waits/batches12_grid13/summary.txt"]:
             assert (folder / file).exists(), file
+    finally:
+        for name, value in saved.items():
+            setattr(settings, name, value)
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def test_waiting_and_selection_add_up():
+    """Part 2d at a stock where some years stop: in the window, the lead of the completed years is
+    the waiting part plus the selection part, for every industry."""
+    import csv
+    from part1_runs import part1_runs
+    from part2_analysis import part2_analysis
+    sut80 = load_tables(settings.FOLDER / "data" / "tables80")
+    small = dict(BATCHES=[12], PATH_RUNS=40, REFERENCE_RUNS=20, FILE_RUNS=20, CORES=2, LOG_STOCK={12: 13.0})
+    saved = {name: getattr(settings, name) for name in list(small) + ["OUT"]}
+    folder = Path(tempfile.mkdtemp())
+    try:
+        for name, value in small.items():
+            setattr(settings, name, value)
+        settings.OUT = folder
+        part1_runs(sut80, only_logs=True)
+        part2_analysis(sut80)
+        with open(folder / "analysis_batches12_stock13" / "waiting_and_selection.csv", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        assert len(rows) == 80
+        for r in rows:
+            assert abs(float(r["lead_weeks"]) - float(r["waiting_weeks"]) - float(r["selection_weeks"])) < 1e-4
     finally:
         for name, value in saved.items():
             setattr(settings, name, value)

@@ -22,16 +22,16 @@ import numpy as np
 from scipy.stats import t as t_dist
 
 
-def load_logs(folder):
-    """Read the saved firing logs in a folder. Keeps the finished years only.
-    Returns the logs, the number of years, which years finished, and the share
-    of blocked steps in every year."""
+def load_logs(folder, keep_all=False):
+    """Read the saved firing logs in a folder. Keeps the finished years only
+    (or every year, with keep_all=True). Returns the logs, the number of years,
+    which years finished, and the share of blocked steps in every year."""
     logs, finished, blocked_share = [], [], []
     for file in sorted(folder.glob("part_*.npz")):
         d = np.load(file)
-        logs.append(d["order"][d["finished"]])
+        logs.append(d["order"] if keep_all else d["order"][d["finished"]])
         finished.append(d["finished"])
-        blocked_share.append(d["blocked"] / d["steps"])
+        blocked_share.append(d["blocked"] / np.maximum(d["steps"], 1))
     finished = np.concatenate(finished)
     return np.concatenate(logs), len(finished), finished, np.concatenate(blocked_share)
 
@@ -78,6 +78,25 @@ def benjamini_hochberg(p):
     return q
 
 
+def welch(x, r):
+    """Welch's two-sample t-test for every column of x (years x industries)
+    against r (one value per year of the other sample, or years x industries).
+    Returns the difference of the averages, the half-width of its 95% interval
+    and the two-sided p-value, for every column."""
+    n1, n2 = len(x), len(r)
+    v1, v2 = x.var(axis=0, ddof=1) / n1, r.var(axis=0, ddof=1) / n2    # squared standard errors of the two means
+    se = np.sqrt(v1 + v2)
+    diff = x.mean(axis=0) - r.mean(axis=0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        df = (v1 + v2) ** 2 / (v1 ** 2 / (n1 - 1) + v2 ** 2 / (n2 - 1))   # Welch-Satterthwaite
+        t = diff / se
+    df = np.where(np.isfinite(df), df, n1 + n2 - 2)
+    t = np.nan_to_num(t)                               # no spread at all only happens when there is nothing to test
+    p = 2 * t_dist.sf(np.abs(t), df=df)
+    half = t_dist.ppf(0.975, df) * se
+    return diff, half, p
+
+
 def earliness(moments, ref_moments):
     """How early each industry fires, compared with the reference years: its lead
     in weeks (negative = earlier), the half-width of its 95% interval, and its
@@ -90,18 +109,29 @@ def earliness(moments, ref_moments):
     included."""
     x = moments.mean(axis=2)                           # years x industries: average moment of the firings
     r = ref_moments.mean(axis=(1, 2))                  # one value per reference year
-    n1, n2 = len(x), len(r)
-    v1, v2 = x.var(axis=0, ddof=1) / n1, r.var(ddof=1) / n2    # squared standard errors of the two means
-    se = np.sqrt(v1 + v2)
-    diff = x.mean(axis=0) - r.mean()                   # a share of the year
-    with np.errstate(divide="ignore", invalid="ignore"):
-        df = (v1 + v2) ** 2 / (v1 ** 2 / (n1 - 1) + v2 ** 2 / (n2 - 1))   # Welch-Satterthwaite
-        t = diff / se
-    df = np.where(np.isfinite(df), df, n1 + n2 - 2)
-    t = np.nan_to_num(t)                               # no spread at all only happens when there is nothing to test
-    p = 2 * t_dist.sf(np.abs(t), df=df)
-    half = t_dist.ppf(0.975, df) * se
+    diff, half, p = welch(x, r)                        # a share of the year
     return diff * 52, half * 52, benjamini_hochberg(p)
+
+
+def window_lateness(logs, K, N, n_industries):
+    """How late each industry fires in the first K firings of each year, as a
+    share of the year (larger = later); a year must have at least K firings.
+
+    In the first K firings, let c(s) be the number of the industry's batches that
+    fired in the first s firings. The value is minus the average of c(s) / N over
+    s = 1, ..., K. An industry whose firings all come d of the year later has a
+    value larger by d. Over a whole finished year (K = all firings), the value is
+    the average moment of the industry's firings, minus a constant (1 + 1/K).
+
+    Result: values[year, industry]."""
+    weights = (K - np.arange(K)) / (K * N)             # a firing at step t is counted in c(s) for s > t
+    values = np.empty((len(logs), n_industries))
+    for y, row in enumerate(logs):
+        first = row[:K]
+        if (first < 0).any():
+            raise ValueError("window_lateness: a year has fewer than K firings.")
+        values[y] = -np.bincount(first, weights=weights, minlength=n_industries)[:n_industries]
+    return values
 
 
 def pairwise_order(moments):

@@ -20,10 +20,11 @@ GRID = [2, 4, 9, 13, 17, 22, 26, 35, 52]   # opening stocks for Table 2, in week
 GRID_RUNS = 1000                        # simulated years for each grid stock
 SEARCH_RUNS = 1000                      # simulated years for each stock tried in the search
 SEARCH_STEPS = 6                        # how many times the search halves its interval
-PATH_RUNS = 1000                        # saved years at the stock found by the search (or at LOG_STOCK)
+PATH_RUNS = 1000                        # saved years at the stock found by the search (and at LOG_STOCK)
 REFERENCE_RUNS = 1000                   # saved years at 52 weeks of stock (the reference: nothing waits)
-LOG_STOCK = {}                          # optional: a fixed stock for the firing logs instead of the search
-                                        # result, in weeks, for example {52: 13.0}. Empty = use the search result.
+LOG_STOCK = {52: 9.0}                   # optional: one more stock for the firing logs, in weeks, for each
+                                        # number of batches, besides the stock found by the search. Here
+                                        # 9 weeks, where industries wait. Empty ({}) = only the search result.
 
 BLOCK = 100                             # years per task in Part 1a and 1b (one task runs on one core)
 FILE_RUNS = 200                         # years per saved file in Part 1c (one file is one task)
@@ -33,6 +34,12 @@ D = 5                                   # whole-number resolution: a typical flo
 
 # --- Part 2: analysis of the firing logs (Question 2) ------------------------
 FDR = 0.05                              # false-discovery rate for the tests (industries in 2b, links in 2c)
+
+# --- Part 3: waits and stops -------------------------------------------------
+WAIT_STOCKS = list(GRID)                # grid stocks (weeks) whose years are saved in Part 1a and replayed in
+                                        # Part 3, which records every wait and every stop of these years
+WAIT_LINK_YEARS = 0.05                  # a link "industry j waited for industry k" is kept in the graph of
+                                        # waits if it ended a spell of j in at least this share of the years
 
 # Checksums of the numbers in the tables made from PSA's files (the supply table, the
 # use table and the imports; see data.fingerprint), for each number of sectors.
