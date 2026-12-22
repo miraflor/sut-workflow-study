@@ -546,16 +546,18 @@ With 2 weeks of stock, 98.4\% of the random runs of the pure net complete the ye
 Read as a Petri net following Bonanno and closed into a workflow net, the 2018 Philippine supply and use table describes a year whose plan satisfies the state equation at any opening stock. The net is relaxed sound from one week of stock. It is sound with the use of the whole year in stock, and a constructed run reaches a deadlock at 51.85 weeks and, in the 80-sector net, at every quarter week of stock from 1 to 51.75 weeks. There the order of the batches decides whether the year is completed. At the stocks that were tried, random runs complete it in most cases from 9 weeks and in almost all cases from 17 weeks, outside narrow ranges of stock. Only in these ranges can a lack of steam stop a run, and an exact condition gives them. Nearly all deadlocks of random runs disappear when the self-loops are removed. A self-loop is the use by an industry of a product that it makes itself, and neither the incidence matrix nor the balance of the table shows it.
 
 % =====================================================================
+\section*{Code, data, and slides}
+% =====================================================================
+
+The CSV tables, the programs of this draft, the result of every set of runs with its seed, and the steps that produce every number, table and figure of the paper are at \url{https://github.com/miraflor/sut-workflow-study}. Its README lists the files and the commands. The Python program of the first two drafts is in the history of that repository (commit \texttt{5dfa086}). The accompanying interactive slide deck is available at \url{https://miraflor.github.io/sut-workflow-study/}.
+
+% =====================================================================
 \section*{Use of AI tools}
 % =====================================================================
 
-The literature review, the writing and the coding of this paper were AI-assisted, using Claude Opus 5.5 and Claude Fable 5.2 (Anthropic) and ChatGPT 6 (OpenAI). For this draft, Claude Fable 5.2 reviewed the second draft, wrote the C program of Section~\ref{sec:sim} and made its runs, and proposed the proof of relaxed soundness, the constructed runs, the ranges of stock of the steam rule, the chance $P_k$ and the comparison with the pure net. After two reviews of this draft, it checked the reviews, made the corrections and found the case of Palay (Section~\ref{sec:holders}); it also wrote the Python programs of this draft and revised the slides that go with it. The research question, the model and the design of the first two drafts are the author's own.
+The research question, conceptual framework, formulation of the production system as a workflow net, and research design of the first two drafts are the author's own. AI tools were used throughout the study to assist in the literature review, mathematical analysis, computational implementation, and writing.
 
-% =====================================================================
-\section*{Code and data}
-% =====================================================================
-
-The CSV tables, the programs of this draft, the result of every set of runs with its seed, and the steps that produce every number, table and figure of the paper are at \url{https://github.com/miraflor/sut-workflow-study}. Its README lists the files and the commands. The Python program of the first two drafts is in the history of that repository (commit \texttt{5dfa086}).
+The tools used were Claude Opus 5.5 and Claude Fable 5.2 (Anthropic) and ChatGPT 6 (OpenAI). For the final draft, Claude Fable 5.2 assisted in extending the original research design, developing mathematical proofs, constructing and analyzing runs, deriving the steam rule and its associated probability, and comparing the year-plan net with the pure net. It also implemented the computational experiments in C and Python. Subsequent AI-assisted reviews led to corrections, further analysis of the Palay case, and revisions to the accompanying presentation.
 
 % =====================================================================
 \begin{thebibliography}{99}
