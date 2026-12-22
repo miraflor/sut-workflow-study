@@ -1,0 +1,192 @@
+
+% =====================================================================
+\section{Random runs and the z-test}\label{sec:sim}
+% =====================================================================
+
+\paragraph{Random runs.} A run starts after the opening has fired. At each step, the transitions that can fire are the industries with batches left whose inputs are all in stock, and the imported products with deliveries left. One of them is chosen with equal chances and fired. The run continues until no transition can fire; it has then either completed the plan or reached a deadlock. The equal chances are only a way to sample runs, and the model contains no rule for how firms decide.
+
+\paragraph{Sizes of the runs.} Table~\ref{tab:sizes} lists the random runs. For a run that reaches a deadlock, the program saves the batches left of every industry and the final marking.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Random runs made for the paper. One more set, 100{,}000 runs at 26.140625 weeks, is used only by the note on the changes from the second draft.}
+\label{tab:sizes}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}Lr@{}}
+\toprule
+Net & Opening stocks (weeks) & Runs per stock\\
+\midrule
+Year-plan net, 80 and 240 sectors & 1, 2, 4, 9, 13, 17, 22, 26, 35 and 52 & 10{,}000\\
+Pure net, 80 and 240 sectors & the same stocks, in weeks of its own use & 10{,}000\\
+ & 1, 2, 4, 9 and 13, with the opening stock of the year-plan net & 10{,}000\\
+Year-plan net, 80 sectors & 17, 22, 26 and 35 & 100{,}000\\
+ & every quarter week from 1 to 30 & 2{,}000\\
+ & @@stocks_of_the_steam_runs@@ (stocks inside and beside the ranges of Section~\ref{sec:steam}) & 10{,}000\\
+ & 13.5, 14.25, 14.5, 14.75 and 15.5 (Section~\ref{sec:holders}) & 10{,}000\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Groups that hold a run.} At a deadlock, every industry with batches left is stuck. A stuck industry $j$ waits for a stuck industry $k$ if $j$ lacks a product of which a batch of $k$ adds more than it takes. A group of stuck industries \emph{holds} the run if its members wait for one another and for no industry outside the group. A single industry holds the run when it waits only for itself. The groups are the strongly connected parts of the graph of these links that have no link to another part. A stuck industry that waits for no stuck industry would also be such a part; this occurs in no run of the paper. The groups describe the shortages at the deadlock; by themselves they do not show its cause. A run can have more than one group.
+
+\paragraph{The z-test for a share.} A run completes or it does not, so the number of completed runs among $R$ runs is a count of independent trials with one unknown chance $p$. For an observed share $\hat p$, a z-test at the 5\% level does not reject the values of $p$ with
+\begin{equation}
+|\hat p-p|\le1.96\sqrt{p(1-p)/R}\, .
+\label{eq:ztest}
+\end{equation}
+The paper reports every share with this range of values, which is the interval of \citet{Wilson1927}. Two shares are called different when their ranges do not overlap. This is a description: the paper makes no test of the difference between two shares, and it compares many stocks without a correction for their number. The sets of runs that a table compares start from the same seed, so they are not strictly independent, and each range is about one share alone. With 10{,}000 runs a range is at most 2 percentage points wide. When no run of $R$ reaches a deadlock, the range for the share of runs that do goes from 0 to $3.84/(R+3.84)$, which is 0.04\% for 10{,}000 runs. The paper uses no other test.
+
+\paragraph{Programs.} The runs were made with a program written in C, which follows Section~\ref{sec:net} and keeps the stocks as 64-bit whole numbers. A second, short program replays a saved run with whole numbers of any size. It replayed every constructed run of this paper that reaches a deadlock, and two random runs that do. Both programs compute the opening stock of Equation~\eqref{eq:stock} exactly, with whole numbers.
+
+% =====================================================================
+\section{Results of the random runs}\label{sec:results}
+% =====================================================================
+
+\subsection{Completion by stock}\label{sec:completion}
+
+Table~\ref{tab:completion} shows the share of random runs that complete the year. With the 80-sector net, @@completed_80_at_1@@\% of the runs complete with 1 week of stock, @@completed_80_at_2@@\% with 2 weeks, @@completed_80_at_4@@\% with 4 weeks and @@completed_80_at_9@@\% with 9 weeks. The run in rounds completes the year with 1 week (Proposition~\ref{prop:relaxed}), so at that stock some run completes the year, and almost no random run does.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Random runs by opening stock ($N=52$, 10{,}000 runs per stock for each net). ``Stock'' is the value of the opening stock in trillion pesos. ``Completed'' is the share of runs that complete the year, with the range of values that a z-test does not reject.}
+\label{tab:completion}
+\setlength{\tabcolsep}{4pt}
+%%TABLE:completion%%
+\end{table}
+
+In Table~\ref{tab:completion} some random run reaches a deadlock at 1, 2, 4, 9, 13, 17 and 26 weeks, so the 80-sector net is not sound at these stocks. Deadlocks become rare from 17 weeks. Among 100{,}000 runs, @@deadlocks_in_100000_runs_at_17@@ reach a deadlock at 17 weeks, @@deadlocks_in_100000_runs_at_22@@ at 22 weeks, @@deadlocks_in_100000_runs_at_26@@ at 26 weeks and none at 35 weeks. The constructed runs of Table~\ref{tab:constructed} show that the net is not sound at 35 weeks either.
+
+With 240 sectors, fewer random runs complete the year at low stocks: @@completed_240_at_2@@\% with 2 weeks, @@completed_240_at_4@@\% with 4 weeks and @@completed_240_at_9@@\% with 9 weeks. At each of these stocks the ranges of the two nets do not overlap. The direction of the difference is the one that the combination of the products into 80 groups would give: in the 80-sector net an industry can use any product of a group, so the net does not show shortages of single products. The combination also changes the industries and their batches.
+
+In both nets the share is lower with 13 weeks than with 9 weeks, and the ranges do not overlap: @@completed_80_at_13_with_range@@ against @@completed_80_at_9_with_range@@ with 80 sectors, and @@completed_240_at_13_with_range@@ against @@completed_240_at_9_with_range@@ with 240 sectors. Runs held by steam make the difference (Section~\ref{sec:ranges}): they are @@held_by_steam_80_at_13@@ of the @@deadlocks_80_at_13@@ deadlocks at 13 weeks with 80 sectors, and @@held_by_steam_240_at_13@@ of @@deadlocks_240_at_13@@ with 240 sectors.
+
+\subsection{Stocks at which the steam rule applies}\label{sec:ranges}
+
+Figure~\ref{fig:quarter} shows the share of random runs that complete the year at every quarter week of stock from 1 to 30 weeks. Outside the ranges of Proposition~\ref{prop:steam}, the share rises with the stock in general: @@quarter_week_completed_at_3_5@@\% at 3.5 weeks, @@quarter_week_completed_at_6_25@@\% at 6.25 weeks, @@quarter_week_completed_at_10@@\% at 10 weeks and @@quarter_week_completed_at_12_75@@\% at 12.75 weeks. The rise is not regular: from one quarter week outside the ranges to the next, the share falls @@falls_outside_the_ranges@@ times. In @@falls_whose_ranges_overlap@@ of these falls the two ranges overlap; the other is at 14.5 weeks (Section~\ref{sec:holders}). From 17 weeks, the @@quarter_weeks_outside_ranges_from_17@@ quarter weeks outside the ranges have @@deadlocks_outside_ranges_from_17@@ deadlocks among their @@runs_outside_ranges_from_17@@ runs. The quarter weeks that lie inside a range are @@quarter_weeks_inside_a_range@@ weeks. At these stocks the share is lower than at the stocks beside them: @@quarter_week_completed_at_3_75@@\% at 3.75 weeks, @@quarter_week_completed_at_6_5@@\% at 6.5 weeks, @@quarter_week_completed_at_10_25@@\% at 10.25 weeks and @@quarter_week_completed_at_13@@\% at 13 weeks, against @@quarter_week_completed_at_13_25@@\% at 13.25 weeks. The lower share at 13 weeks in Table~\ref{tab:completion} is one of these drops. A stock of 13 whole weeks lies in a range because 13 times the 22{,}027 units that a batch of Steam takes is 286{,}351 units, just above the 284{,}826 units that a batch of Electricity takes. The opening stock of steam is then 14 batches of Electricity and 1{,}525 units.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/quarter_weeks.pdf}
+\caption{Share of random runs that complete the year at every quarter week of opening stock (80 sectors, 2{,}000 runs per point). Diamonds mark the stocks inside a range of Proposition~\ref{prop:steam}; those with a share below 99\% are labelled with the stock in weeks.}
+\label{fig:quarter}
+\end{figure}
+
+Table~\ref{tab:steam} compares the chance $P_k$ of Equation~\eqref{eq:chance} with the random runs. A run counts as held by steam when a group that holds it lacks steam. At every stock of the table, these are exactly the runs that end with less steam in stock than a batch of Steam takes, and in every one of them Electricity had fired exactly $k$ batches more than Steam. At every stock of the table, $P_k$ lies inside the range of the observed share.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The steam rule in random runs of the 80-sector net. $k$ is the number of whole batches of Electricity in the opening stock of steam.}
+\label{tab:steam}
+%%TABLE:steam%%
+\end{table}
+
+The same batches of Electricity and Steam are in the 240-sector net, and Equation~\eqref{eq:chance} gives the same $P_k$. Among the 10{,}000 random runs of that net at 13 weeks, @@too_little_steam_240_at_13@@ end with less steam than a batch of Steam takes (@@too_little_steam_240_at_13_with_range@@), all with Electricity 14 batches ahead. Of these, @@held_by_steam_240_at_13@@ are held by steam; in the other @@too_little_steam_but_not_held_by_steam_240_at_13@@, Steam lacks a second product as well.
+
+\subsection{Groups that hold a run}\label{sec:holders}
+
+At 13, 17 and 26 weeks of stock, almost every random run of the 80-sector net that reaches a deadlock is held by one industry that lacks a product it makes itself: @@held_by_one_industry_at_13@@ of @@deadlocks_80_at_13@@ runs at 13 weeks, and, among the 100{,}000 runs of Section~\ref{sec:completion}, @@held_by_one_industry_at_17@@ of @@deadlocks_in_100000_runs_at_17@@ at 17 weeks and all @@deadlocks_in_100000_runs_at_26@@ at 26 weeks. The industry is Steam in @@held_by_steam_alone_at_13@@ of these runs at 13 weeks and in all of them at 26 weeks; at 17 weeks it is most often Support activities to agriculture, forestry and fishing. With less stock, groups of several industries that wait for one another hold a larger part of the runs: @@percent_held_by_several_industries_at_9@@\% at 9 weeks, @@percent_held_by_several_industries_at_4@@\% at 4 weeks and @@percent_held_by_several_industries_at_2@@\% at 2 weeks.
+
+Steam is not the only industry that can be left without its own product. Among 10{,}000 random runs at 14.5 weeks, outside the ranges of the steam rule, @@deadlocks_at_14_5@@ reach a deadlock, against @@deadlocks_at_14_25@@ at 14.25 weeks and @@deadlocks_at_14_75@@ at 14.75 weeks; the range of the share that completes at 14.5 weeks, @@completed_at_14_5_with_range@@, does not overlap the two others. Palay holds @@held_by_palay_at_14_5@@ of the @@deadlocks_at_14_5@@ runs: it lacks palay, and in every one of them Manufacture of food products, which takes most of the palay, had fired exactly @@food_manufacture_ahead_at_14_5@@ batches more than Palay. At 13.5 and 15.5 weeks Palay holds @@held_by_palay_at_13_5@@ of @@deadlocks_at_13_5@@ and @@held_by_palay_at_15_5@@ of @@deadlocks_at_15_5@@ such runs, with leads of @@food_manufacture_ahead_at_13_5@@ and @@food_manufacture_ahead_at_15_5@@ batches. Other industries and imports also add palay, and the paper has no condition for it like Proposition~\ref{prop:steam}.
+
+\subsection{Random runs of the pure net}\label{sec:pureresults}
+
+Table~\ref{tab:pure} compares the year-plan net with the pure net of Section~\ref{sec:pure}. The opening stock of the pure net is measured in weeks of its own use, which is smaller because own use is deducted: with 80 sectors one week is worth @@one_week_of_stock_pure_net_trillion_pesos@@ trillion pesos, against @@one_week_of_stock_trillion_pesos@@ for the year-plan net.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Share of random runs that complete the year, with its z-test range, for the year-plan net and for the pure net (10{,}000 runs per cell). The stock of each net is in weeks of its own use. The runs at 22, 35 and 52 weeks are not shown.}
+\label{tab:pure}
+%%TABLE:pure_net%%
+\end{table}
+
+With 2 weeks of stock, @@completed_pure_80_at_2@@\% of the random runs of the pure net complete the year, against @@completed_80_at_2@@\% for the year-plan net; with 4 weeks, @@completed_pure_80_at_4@@\% against @@completed_80_at_4@@\%. At the stocks from 13 weeks, no run of either pure net reached a deadlock among 10{,}000. With 240 sectors the shares are @@completed_pure_240_at_2@@\% against @@completed_240_at_2@@\% at 2 weeks and @@completed_pure_240_at_4@@\% against @@completed_240_at_4@@\% at 4 weeks. When the pure net starts from the opening stock of the year-plan net, which is larger, its shares are higher: @@completed_pure_80_same_stock_at_2@@\% at 2 weeks with 80 sectors and @@completed_pure_240_same_stock_at_2@@\% with 240 sectors. Every run of the 80-sector pure net that reached a deadlock was held by a group of several industries that wait for one another's products. The two nets have the same state equation (Proposition~\ref{prop:pure}): from the same opening stock every firing changes the stock in the same way, and the nets differ only in what a batch needs before it fires. From the same opening stock of 2 weeks, @@deadlocks_80_at_2@@ of 10{,}000 random runs of the 80-sector year-plan net reach a deadlock, and @@deadlocks_pure_80_same_stock_at_2@@ of the pure net.
+
+% =====================================================================
+\section{Discussion and limitations}\label{sec:discussion}
+% =====================================================================
+
+\paragraph{The equilibrium and the runs.} The balanced table gives Proposition~\ref{prop:state}, that the totals of the year are consistent at every opening stock. By itself this does not show that any run completes the year. The order of the firings, the self-loops and the combination of sectors all leave the totals unchanged, and each of them changes which runs complete (Tables~\ref{tab:constructed}, \ref{tab:completion} and~\ref{tab:pure}). The opening stock that the year needs therefore depends on what is assumed about the order. One week is enough if the year runs in rounds, each with one delivery of every imported product and one batch of every industry. If nothing is assumed, the stock that is known to be enough is the use of the whole year. With random order, @@quarter_week_completed_at_12_5@@\% of 2{,}000 runs complete the year at 12.5 weeks, but the share does not stay at this level at every larger stock: it is lower in the ranges of the steam rule and at 14.5 weeks (Section~\ref{sec:holders}). The model does not say which rule firms follow, and the table does not report the stocks that they hold.
+
+\paragraph{Own use.} At the stocks from 13 weeks that Section~\ref{sec:holders} examines, almost all random runs that reach a deadlock are held by an industry that needs a product it makes itself, such as Steam, Support activities to agriculture, forestry and fishing, Water supply or Palay. At lower stocks groups of industries hold many runs, and most of these deadlocks do not occur in the pure net either (Table~\ref{tab:pure}). The table records this use as one cell among others, and the balance treats it like any other use. In a run it is a precondition: the industry cannot start again once the stock of its own product is too low, and if no other transition adds the product, the place is a siphon that stays too low. Part of the own use in the 80-sector table comes from combining industries, and the 240-sector table, where this part is smaller, gives the same result (Table~\ref{tab:pure}).
+
+\paragraph{Whole batches.} The ranges of the steam rule come from the whole-number sizes of two batches and from giving every product the same number of weeks of stock. With another number of batches the ranges would lie elsewhere. A share at a single stock, such as the share at 13 weeks, should therefore not be read as a property of the 2018 economy. The rule itself does not depend on these choices: the industries that use a product can leave its maker without the amount that the maker needs for its own batches.
+
+\paragraph{Limitations.}
+\begin{itemize}[leftmargin=*]
+\item Tokens measure product value in pesos, and recipes are fixed: the model has no physical quantities and no substitution between inputs, and the plan is $N$ batches of every industry.
+\item The net has no calendar. Batches are equal, although production in most industries is seasonal \citep{MironZeldes1988}; a batch uses its inputs and makes its outputs at the same moment; and import deliveries can arrive at any time.
+\item Final users take their products only at the closing, so these products stay available to industries during the year.
+\item The opening stock is assumed: the table reports changes in inventories but not stock levels, and every product, including services that cannot be stored, gets the same number of weeks.
+\item The equal chances of the random choice are a way to sample runs, so the shares of Section~\ref{sec:results} are properties of the model with this rule. Each set of random runs uses one seed, the sets of one table start from the same seed, and only $N=52$ is used.
+\item Soundness is proved from 52 weeks, and it is disproved at 51.85 weeks and at every quarter week of stock from 1 to 51.75 weeks. For the stocks between these, and for relaxed soundness below one week, the paper has no result: the smallest stock from which the net is sound, and the smallest from which it is relaxed sound, are not known. The constructed runs at every quarter week and Section~\ref{sec:holders} cover the 80-sector net only.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =====================================================================
+
+Read as a Petri net following Bonanno and closed into a workflow net, the 2018 Philippine supply and use table describes a year whose plan satisfies the state equation at any opening stock. The net is relaxed sound from one week of stock. It is sound with the use of the whole year in stock, and a constructed run reaches a deadlock at 51.85 weeks and, in the 80-sector net, at every quarter week of stock from 1 to 51.75 weeks. There the order of the batches decides whether the year is completed. At the stocks that were tried, random runs complete it in most cases from 9 weeks and in almost all cases from 17 weeks, outside narrow ranges of stock. Only in these ranges can a lack of steam stop a run, and an exact condition gives them. Nearly all deadlocks of random runs disappear when the self-loops are removed. A self-loop is the use by an industry of a product that it makes itself, and neither the incidence matrix nor the balance of the table shows it.
+
+% =====================================================================
+\section*{Use of AI tools}
+% =====================================================================
+
+The literature review, the writing and the coding of this paper were AI-assisted, using Claude Opus 5.5 and Claude Fable 5.2 (Anthropic) and ChatGPT 6 (OpenAI). For this draft, Claude Fable 5.2 reviewed the second draft, wrote the C program of Section~\ref{sec:sim} and made its runs, and proposed the proof of relaxed soundness, the constructed runs, the ranges of stock of the steam rule, the chance $P_k$ and the comparison with the pure net. After two reviews of this draft, it checked the reviews, made the corrections and found the case of Palay (Section~\ref{sec:holders}); it also wrote the Python programs of this draft and revised the slides that go with it. The research question, the model and the design of the first two drafts are the author's own.
+
+% =====================================================================
+\section*{Code and data}
+% =====================================================================
+
+The CSV tables, the programs of this draft, the result of every set of runs with its seed, and the steps that produce every number, table and figure of the paper are at \url{https://github.com/miraflor/sut-workflow-study}. Its README lists the files and the commands. The Python program of the first two drafts is in the history of that repository (commit \texttt{5dfa086}).
+
+% =====================================================================
+\begin{thebibliography}{99}
+% =====================================================================
+
+\bibitem[{Arrow and Debreu}(1954)]{ArrowDebreu1954}
+Arrow, K.~J. and Debreu, G. (1954). Existence of an equilibrium for a competitive economy. \emph{Econometrica}, 22(3):265--290.
+
+\bibitem[{Bonanno}(1993)]{Bonanno1993}
+Bonanno, G. (1993). The coverability problem in input--output systems. \emph{Economics Letters}, 43(1):15--21. \href{https://doi.org/10.1016/0165-1765(93)90127-X}{doi:10.1016/0165-1765(93)90127-X}.
+
+\bibitem[{Bonanno}(1995)]{Bonanno1995}
+Bonanno, G. (1995). Modeling production with Petri nets. \emph{Economic Notes}, 24(2):263--292.
+
+\bibitem[{Kydland and Prescott}(1982)]{KydlandPrescott1982}
+Kydland, F.~E. and Prescott, E.~C. (1982). Time to build and aggregate fluctuations. \emph{Econometrica}, 50(6):1345--1370.
+
+\bibitem[{Leontief}(1936)]{Leontief1936}
+Leontief, W.~W. (1936). Quantitative input and output relations in the economic systems of the United States. \emph{Review of Economic Statistics}, 18(3):105--125.
+
+\bibitem[{Miron and Zeldes}(1988)]{MironZeldes1988}
+Miron, J.~A. and Zeldes, S.~P. (1988). Seasonality, cost shocks, and the production smoothing models of inventories. \emph{Econometrica}, 56(4):877--908.
+
+\bibitem[{Molina and Guti{\'e}rrez}(2015)]{MolinaGutierrez2015}
+Molina, A.~H. and Guti{\'e}rrez, R.~R. (2015). Reformulaci{\'o}n del modelo de Leontief a trav{\'e}s de redes de Petri. \emph{Ciencia y Tecnolog{\'\i}a} (Universidad de Palermo), 15:83--96.
+
+\bibitem[{Murata}(1989)]{Murata1989}
+Murata, T. (1989). Petri nets: Properties, analysis and applications. \emph{Proceedings of the IEEE}, 77(4):541--580.
+
+\bibitem[{Philippine Statistics Authority}(2021a)]{PSA2021SUT}
+Philippine Statistics Authority (2021a). \emph{2018 Supply and Use Tables} [Excel workbook, as of December 2021]. \url{https://psa.gov.ph/system/files/macroeconomic-accounts/2018\%20Supply\%20and\%20Use\%20Tables.xlsx}.
+
+\bibitem[{Philippine Statistics Authority}(2021b)]{PSA2021Release}
+Philippine Statistics Authority (2021b). PSA releases the 2018 Input-Output Tables. 9 December 2021. \url{https://psa.gov.ph/content/psa-releases-2018-input-output-tables}.
+
+\bibitem[{Philippine Statistics Authority}(2021c)]{PSA2021Class}
+Philippine Statistics Authority (2021c). \emph{2018 Input-Output Industry Classification} [Excel workbook, as of December 2021]. Released with the 2018 Input-Output Accounts of the Philippines. \url{https://psa.gov.ph/statistics/supply-and-use-input-output/tables}.
+
+\bibitem[{van der Aalst}(1997)]{vanderAalst1997}
+van der Aalst, W.~M.~P. (1997). Verification of workflow nets. In \emph{Application and Theory of Petri Nets 1997 (ICATPN 1997)}, Lecture Notes in Computer Science 1248, pages 407--426. Springer.
+
+\bibitem[{van der Aalst}(1998)]{vanderAalst1998}
+van der Aalst, W.~M.~P. (1998). The application of Petri nets to workflow management. \emph{Journal of Circuits, Systems and Computers}, 8(1):21--66.
+
+\bibitem[{van der Aalst et~al.}(2011)]{vanderAalst2011}
+van der Aalst, W.~M.~P., van Hee, K.~M., ter Hofstede, A.~H.~M., Sidorova, N., Verbeek, H.~M.~W., Voorhoeve, M., and Wynn, M.~T. (2011). Soundness of workflow nets: Classification, decidability, and analysis. \emph{Formal Aspects of Computing}, 23(3):333--363.
+
+\bibitem[{Wilson}(1927)]{Wilson1927}
+Wilson, E.~B. (1927). Probable inference, the law of succession, and statistical inference. \emph{Journal of the American Statistical Association}, 22(158):209--212.
+
+\end{thebibliography}
+
+\end{document}

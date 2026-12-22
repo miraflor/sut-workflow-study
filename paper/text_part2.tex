@@ -1,0 +1,205 @@
+
+% =====================================================================
+\section{Data}\label{sec:data}
+% =====================================================================
+
+The data are PSA's 2018 Supply and Use Tables \citep{PSA2021SUT,PSA2021Release}, in million pesos at current prices, with total supply and total use at purchasers' prices. The supply table $V$ gives $v_{ij}$, the output of product $i$ by industry $j$, and the imports $M_i$ of each product. The use table $U$ gives $u_{ij}$, the use of product $i$ by industry $j$, the final demand $f_i$ for each product (its use by households, government, investment and exports, including changes in inventories), and the value added of each industry (its payments to labor and capital, and taxes on production).
+
+\paragraph{From 240 to 80 sectors.} PSA publishes the two tables with 240 products and 240 industries, where product $j$ and industry $j$ have the same code. PSA's 2018 Input-Output Industry Classification \citep{PSA2021Class} puts each code into one of 80 groups. The tables are combined by summing the rows (products) and the columns (industries) of each group, and imports are summed by product group. For example, the 23 food-manufacturing industries become one industry, Manufacture of food products, and their 23 products become one product; 47 of the 80 groups have a single code, such as palay or electricity. Combining only adds values, so every total and every accounting identity stays the same; the programs check, cell by cell, that the 80-sector tables are the 240-sector tables added up. Unless the text says otherwise, the paper uses the 80-sector tables, and $V$, $U$ and $M$ denote them.
+
+The tables balance: for every product, output plus imports equals intermediate use plus final demand (in PSA's tables the two sides differ by at most @@largest_imbalance_million_pesos@@ million pesos, from rounding), and for the economy, value added (@@value_added_trillion_pesos@@ trillion pesos) plus imports (@@imports_trillion_pesos@@) equals final demand (@@final_demand_trillion_pesos@@); these are the two ends of the year. Of the 80 industries, 79 supply more than one product, and each industry is treated as one process that makes its observed mix of products in fixed proportions. Of the 80 products, 67 are imported and 13 are not, and the use table does not separate domestic and imported units of a product. Throughout the paper, a token is a unit of product value, measured in pesos.
+
+% =====================================================================
+\section{The year-plan workflow net}\label{sec:net}
+% =====================================================================
+
+\subsection{Batches}
+
+The year of each industry is divided into $N=52$ equal \emph{batches}. One batch of industry $j$ uses $1/N$ of the industry's yearly inputs, $U_{\cdot j}/N$, and makes $1/N$ of its yearly outputs, $V_{\cdot j}/N$. Each imported product arrives in $N$ equal deliveries of $M_i/N$. The \emph{plan} of the year is that every industry fires its $N$ batches and every imported product arrives in its $N$ deliveries: $N(80+67)=7{,}644$ firings between the opening and the closing.
+
+I use 52 batches because a year has 52 weeks: a batch is one fifty-second of an industry's year, the size of one week of its output. A batch has a size but no date: any batch may fire at any moment at which its inputs are in stock.
+
+\subsection{Places and transitions}
+
+Figure~\ref{fig:wfnet} shows the net. It has a start place, an end place, one place for each of the 80 products, and bookkeeping places that limit each industry and each imported product to $N$ firings. Its transitions are the opening, the industry batches, the import deliveries and the closing:
+\begin{itemize}[leftmargin=*]
+\item The opening takes the token from the start place and delivers the opening stock $z_0$ of products, the year's labor and capital services of each industry ($N$ tokens, one per batch), and the year's import deliveries ($N$ tokens per imported product).
+\item An industry batch takes one labor-and-capital token and its inputs, and delivers its outputs. It also puts one token into its industry's counter.
+\item An import delivery takes one import token and delivers one delivery of the product. It also puts one token into its product's counter.
+\item The closing fires only after every batch and delivery has fired. It takes the year's final demand together with the opening stock, $z_0+N\tilde f$, and puts one token into the end place.
+\end{itemize}
+Labor, capital and imports enter at the start, and final demand leaves at the end. The national accounts make these two ends balance. Every place and every transition lies on a path from the start to the end, as a workflow net requires: every product is made or imported, and is taken by an industry or by the closing.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  pl/.style={ellipse,draw,thick,align=center,font=\footnotesize,inner sep=1pt,minimum height=9mm},
+  tr/.style={rectangle,draw,thick,fill=black!10,align=center,font=\footnotesize,minimum height=9mm},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  lab/.style={font=\scriptsize\itshape,fill=white,inner sep=1pt}
+]
+\node[circle,draw,thick,minimum size=6mm,label=below:{\scriptsize start}] (i) at (0,0) {};
+\node[tr] (st) at (1.45,0) {opening};
+\node[pl] (F) at (4.1,2.0) {labor and\\capital};
+\node[pl] (P) at (4.1,0) {product\\places};
+\node[pl] (I) at (4.1,-2.0) {import\\places};
+\node[tr] (Ind) at (7.3,1.15) {industry\\batches};
+\node[tr] (Imp) at (7.3,-2.0) {import\\deliveries};
+\node[pl] (Di) at (9.9,1.95) {counters};
+\node[pl] (Dm) at (9.9,-2.0) {counters};
+\node[tr] (en) at (11.55,0) {closing};
+\node[circle,draw,thick,minimum size=6mm,label=below:{\scriptsize end}] (o) at (12.95,0) {};
+\draw[arr] (i) -- (st);
+\draw[arr] (st) -- node[lab,above,sloped] {$N$ each} (F);
+\draw[arr] (st) -- node[lab,above] {$z_0$} (P);
+\draw[arr] (st) -- node[lab,below,sloped] {$N$ each} (I);
+\draw[arr] (F) -- (Ind);
+\draw[arr] (P) to[bend left=14] node[lab,above,sloped] {inputs} (Ind);
+\draw[arr] (Ind) to[bend left=14] node[lab,below,sloped,pos=0.3] {outputs} (P);
+\draw[arr] (I) -- (Imp);
+\draw[arr] (Imp) -- (P);
+\draw[arr] (Ind) -- (Di);
+\draw[arr] (Imp) -- (Dm);
+\draw[arr] (P) -- node[lab,above,pos=0.66] {$z_0+N\tilde f$} (en);
+\draw[arr] (Di) -- node[lab,above,sloped] {$N$ each} (en);
+\draw[arr] (Dm) -- node[lab,below,sloped] {$N$ each} (en);
+\draw[arr] (en) -- (o);
+\end{tikzpicture}
+\caption{The year-plan workflow net. Ellipses are groups of places, and grey rectangles are groups of transitions. The closing can fire only when every counter contains $N$ tokens.}
+\label{fig:wfnet}
+\end{figure}
+
+\subsection{Whole-number units}
+
+Tokens are whole numbers, but the flows range from thousands of pesos to billions, so each product $i$ gets its own unit $s_i$, a power of ten chosen so that a typical flow of the product per batch is about $10^5$ units:
+\begin{equation}
+s_i=10^{\operatorname{round}(\log_{10}\chi_i)-5},
+\end{equation}
+where $\chi_i$ is the median of the product's positive flows per batch (its use, supply and import cells), in pesos like $s_i$. The batch weights are the flows in these units, rounded to whole numbers with halves rounded up:
+\begin{equation}
+\tilde a_{ij}=\operatorname{round}\!\left(\frac{u_{ij}}{N s_i}\right),\qquad
+\tilde b_{ij}=\operatorname{round}\!\left(\frac{v_{ij}}{N s_i}\right),\qquad
+\tilde m_i=\operatorname{round}\!\left(\frac{M_i}{N s_i}\right).
+\end{equation}
+Here $\tilde a_{ij}$ is what one batch of industry $j$ takes from the place of product $i$, $\tilde b_{ij}$ is what it adds to that place, and $\tilde m_i$ is one import delivery of product $i$. Final demand per batch is the remainder of the rounded table,
+\begin{equation}
+\tilde f_i=\textstyle\sum_j\tilde b_{ij}+\tilde m_i-\sum_j\tilde a_{ij},
+\label{eq:balance}
+\end{equation}
+and $\tilde f_i\ge0$ for every product. Rounding changes the values very little: in total, the rounded inputs differ from the table by @@rounding_changes_percent_of_input_value@@\% of the value of inputs. Of the @@input_links@@ input links, @@input_links_that_round_to_zero@@ round to zero, and no output link, import delivery or whole set of inputs of an industry is lost. The results below hold for the net with these whole numbers.
+
+\subsection{Opening stock}\label{sec:stock}
+
+A \emph{week of use} of product $i$ is a quantity: the input of one batch of every industry,
+\begin{equation}
+u_i=\textstyle\sum_j\tilde a_{ij},
+\end{equation}
+which is one fifty-second of the year's use of the product by all industries. The opening stock gives every product the same number of weeks, $w$:
+\begin{equation}
+z_{0i}(w)=\big\lceil w\,u_i\big\rceil .
+\label{eq:stock}
+\end{equation}
+One week of stock is worth @@one_week_of_stock_trillion_pesos@@ trillion pesos, and 52 weeks, the whole year's use, are worth @@one_year_of_stock_trillion_pesos@@ trillion pesos. The opening stock is working capital, that is, stock held so that production can run, and the closing returns it.
+
+\subsection{Self-loops in the net}\label{sec:loops}
+
+The place of product $i$ and a batch of industry $j$ form a self-loop when the industry both uses the product and makes it: $\tilde a_{ij}>0$ and $\tilde b_{ij}>0$. The 80-sector net has @@self_loops_80@@ self-loops, in @@industries_with_a_self_loop_80@@ of the 80 industries. Some come from the product that the industry mainly makes: a batch of Steam takes 22{,}027 units of steam and adds 306{,}853; a batch of Water supply takes 39{,}878 units of its own product and adds 21{,}262{,}884; a batch of Palay takes 38.9 million units of palay and adds 840.9 million. Others come from the combination into 80 groups: one food manufacturer's use of another's product is a use of food products by Manufacture of food products. By value, @@use_through_self_loops_percent_80@@\% of all input use passes through self-loops. A batch gets back @@removed_by_the_pure_net_percent_80@@\% of all input use from its own output of the same product, $\min(\tilde a_{ij},\tilde b_{ij})$, and the pure net of Section~\ref{sec:pure} removes this part. With 240 sectors the net has @@self_loops_240@@ self-loops, in @@industries_with_a_self_loop_240@@ of the 240 industries, and the two shares are @@use_through_self_loops_percent_240@@\% and @@removed_by_the_pure_net_percent_240@@\%.
+
+% =====================================================================
+\section{Properties of every run, and constructed runs}\label{sec:exact}
+% =====================================================================
+
+The statements of this section are proofs, or single runs that were checked firing by firing. None of them is an estimate from a sample. The propositions hold for the 80-sector net and for the 240-sector net.
+
+\subsection{The state equation holds at every stock}
+
+\begin{proposition}\label{prop:state}
+For every opening stock $z_0\ge0$, the plan of the year solves the state equation from $[i]$ to $[o]$. After every industry and every import delivery has fired $N$ times, in any order in which they can fire, the product places hold $z_0+N\tilde f$, which is what the closing takes.
+\end{proposition}
+
+\begin{proof}
+Over the plan, the place of product $i$ gains $N(\sum_j\tilde b_{ij}+\tilde m_i)$ tokens and loses $N\sum_j\tilde a_{ij}$. By Equation~\eqref{eq:balance} the difference is $N\tilde f_i$.
+\end{proof}
+
+Proposition~\ref{prop:state} is the balance of the table, written for the net. It holds by construction: final demand is the remainder of the rounded table (Equation~\ref{eq:balance}), and the balance of the table makes this remainder a final demand that is not negative. It holds even for an empty opening stock, at which no batch is enabled. Whether the year can be run is a separate property.
+
+\subsection{Relaxed soundness with one week of stock}
+
+\begin{proposition}\label{prop:relaxed}
+Let the opening stock of every product be at least one week of use, $z_{0i}\ge u_i$, which holds for every $w\ge1$. Call a \emph{round} any sequence that fires every import delivery once and every industry once. The run that fires the opening, then $N$ rounds, then the closing, is enabled at every step and ends in $[o]$. The net is therefore relaxed sound.
+\end{proposition}
+
+\begin{proof}
+A round changes the stock of product $i$ by $\tilde f_i\ge0$, so every round starts from a stock of at least $z_{0i}\ge u_i$. Inside a round, consider the moment before industry $j$ fires. The other industries have fired at most once each in this round, so they have taken at most $u_i-\tilde a_{ij}$ tokens from the place of product $i$, and every other firing only adds tokens. The place therefore holds at least $u_i-(u_i-\tilde a_{ij})=\tilde a_{ij}$ tokens, and industry $j$ is enabled. An import delivery needs no product. After $N$ rounds every counter holds $N$ tokens and the product places hold $z_0+N\tilde f$ (Proposition~\ref{prop:state}), so the closing fires and leaves one token in the end place and none elsewhere. The run contains every transition of the net, so every transition lies on a run that reaches $[o]$.
+\end{proof}
+
+The order inside a round does not matter, and it may differ from round to round. Order A of the small example is this run. In the equilibrium reading of the table all industries produce together and in proportion. The run in rounds is the closest that a net with one firing at a time comes to it: the numbers of batches fired by two industries never differ by more than one, and no run with one firing at a time keeps them closer. One week of stock, worth @@one_week_of_stock_trillion_pesos@@ trillion pesos, is enough for it. With less than one week the proof no longer applies. With 0.9 weeks, the rounds taken in the order of the tables cannot continue after @@rounds_with_0_9_weeks_stop_after_firings@@ firings, although other transitions are still enabled. This paper does not settle whether some other run completes the year with less than one week of stock.
+
+\subsection{Soundness with 52 weeks of stock}
+
+The opening fires once, the closing at most once and every other transition at most $N$ times, so every run ends, either with all batches and deliveries fired or in a deadlock. In the first case the closing fires and leaves the marking $[o]$, with no token elsewhere (Proposition~\ref{prop:state}). From one week of stock no transition is dead, because the run in rounds fires every transition (Proposition~\ref{prop:relaxed}). For $w\ge1$ the net is therefore sound if and only if no run reaches a deadlock.
+
+\begin{proposition}\label{prop:sound}
+Let the opening stock of every product be at least the use of the whole year, $z_{0i}\ge N u_i$, which holds for $w\ge52$ because $N=52$. Then no run reaches a deadlock, and the net is sound.
+\end{proposition}
+
+\begin{proof}
+At any marking that a run reaches after the opening, let $n_k\le N$ be the number of batches that industry $k$ has fired. The place of product $i$ has lost at most $\sum_k n_k\tilde a_{ik}$ tokens, so it holds at least $\sum_k (N-n_k)\,\tilde a_{ik}$. For an industry $j$ with batches left, $N-n_j\ge1$, and this sum is at least $\tilde a_{ij}$. Every industry with batches left is therefore enabled, and so is every import delivery that is still due. A run can therefore end only when all batches and deliveries have fired, and no run reaches a deadlock.
+\end{proof}
+
+\subsection{Constructed runs that reach a deadlock}\label{sec:constructed}
+
+One run that reaches a deadlock is enough to show that the net is not sound at that stock. Table~\ref{tab:constructed} lists runs made by simple rules. Each run of the table that reaches a deadlock was replayed from the opening stock by a separate program with exact whole numbers: every firing was enabled when it was made, and at the end no transition is enabled.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Constructed runs of the 80-sector net. In a rule, ``last'' means that the industry fires only when no other transition is enabled; the other choices are random.}
+\label{tab:constructed}
+%%TABLE:constructed_runs%%
+\end{table}
+
+Water supply shows why soundness fails at stocks close to 52 weeks. Each of its batches needs 39{,}878 units of its own product, the product is not imported, and no other industry adds more of it than it takes. When the other industries fire first, they use the stock of water. By the state equation, when every other transition has fired all of its batches and Water supply none, the place of water holds the opening stock minus @@water_taken_by_the_others_in_a_year@@ units, whatever the order. With 51.85 weeks of stock this leaves @@water_left_with_51_85_weeks@@ units, and Water supply, with all of its 52 batches left, can never fire. From @@water_enough_from_weeks@@ weeks the others always leave at least the @@water_supply_takes@@ units of one batch of Water supply; the exact condition is a stock of more than $@@water_bound_tokens@@/@@water_week_of_use@@$ weeks, which is about @@water_enough_above_weeks@@. The rule also reaches a deadlock at every quarter week of stock from 1 to 51.75 weeks, where some other industries are left without water as well. The 80-sector net is therefore not sound at any of these @@stocks_with_water_supply_last@@ stocks. The paper has no proof for the stocks between them: the small example shows that a net can be sound at one stock and not sound at a larger one.
+
+With 240 sectors the rules that were run give the same results. The run in rounds completes the year with one week of stock. The rule for Electricity and Steam reaches a deadlock with 48.3 weeks. The rule for Water supply reaches a deadlock with 51.85 weeks, again with every other transition done. The rule at every quarter week of stock was run with 80 sectors only.
+
+\subsection{The steam rule}\label{sec:steam}
+
+Steam gives a result of the same kind in a form that needs only arithmetic. The second draft found that the runs that reach a deadlock with 13 weeks of stock are held by Steam and derived the condition of Proposition~\ref{prop:steam} from them. This section states the condition for every stock and adds the chance of a deadlock in a random run.
+
+The place of steam is connected to few transitions. A batch of Steam takes 22{,}027 units and adds 306{,}853. A batch of Electricity takes 284{,}826 units. Steam is not imported, no other industry uses or makes it, and final users take none. A batch of Steam therefore adds, net, exactly what a batch of Electricity takes. If Steam has fired $n_S$ batches and Electricity $n_E$ batches, the place of steam holds
+\begin{equation}
+z_{0s}+284{,}826\,(n_S-n_E)
+\label{eq:steam}
+\end{equation}
+units, where $z_{0s}$ is the opening stock of steam.
+
+\begin{proposition}\label{prop:steam}
+Write the opening stock of steam as $z_{0s}=284{,}826\,k+r$ with $0\le r<284{,}826$, so that $k$ is the number of whole batches of Electricity in the stock and $r$ the units left over. If $r<22{,}027$ and $k\le N$, every run in which Electricity gets $k$ batches ahead of Steam reaches a deadlock. If $r\ge22{,}027$ or $k>N$, Steam is never disabled for lack of steam.
+\end{proposition}
+
+\begin{proof}
+By Equation~\eqref{eq:steam}, the place holds $284{,}826\,(k-d)+r$ units when Electricity is $d=n_E-n_S$ batches ahead. Electricity needs 284{,}826 units, so it can fire only while $d\le k-1$, and it is never more than $k$ batches ahead. When it is exactly $k$ ahead, the place holds $r$ units. If $r<22{,}027$, neither Steam nor Electricity can fire. No other transition adds steam, so the place of steam is a siphon that never gains tokens again. Steam has batches left at that moment (at least $k$, and all $N$ if $k=0$), and they can never fire, so the run ends in a deadlock. Electricity can be $k$ ahead only if $k\le N$, because it has $N$ batches. If $r\ge22{,}027$, the place holds at least the 22{,}027 units that a batch of Steam takes when Electricity is $k$ ahead, and at least 284{,}826 units when Electricity is less than $k$ ahead. If $k>N$, Electricity is always less than $k$ ahead.
+\end{proof}
+
+With $z_{0s}(w)=\lceil306{,}853\,w\rceil$, the condition $r<22{,}027$ holds in a range of stocks @@steam_range_width_weeks@@ weeks wide, and such a range begins every @@steam_weeks_between_ranges@@ weeks. The number $k$ grows with the stock, and the last range with $k\le52$ ends at @@steam_last_range_ends_at_weeks@@ weeks. Among whole weeks, the stocks in a range are 13, 26 and 39 weeks. With 13 weeks, $z_{0s}=3{,}989{,}089=14\times284{,}826+1{,}525$: a run reaches a deadlock when Electricity is 14 batches ahead. With 9 weeks, 198{,}243 units are left over, and Steam never lacks steam. With 48.3 weeks, $k=52$ and 10{,}048 units are left over, which is the constructed run of Table~\ref{tab:constructed}. Proposition~\ref{prop:steam} does not say that some run brings Electricity $k$ batches ahead at every stock of a range. Such runs exist at 48.3 weeks (Table~\ref{tab:constructed}) and at the stocks of Table~\ref{tab:steam} from 13 to 26.95 weeks.
+
+\paragraph{The chance that Electricity gets $k$ batches ahead.} In a random run, every enabled transition has the same chance at each step. While Steam and Electricity are both enabled and both have batches left, the next of the two to fire is Electricity with chance one half. The number $n_E-n_S$ is then a random walk: it goes one step up or one step down with equal chances. Electricity is $k$ ahead for the first time after $k+2n_S$ firings of the two industries, and because $n_E\le N$ this is at most $2N-k$ firings. The chance that such a walk reaches $+k$ within $2N-k$ steps is
+\begin{equation}
+P_k=\Pr[X\ge N]+\Pr[X\ge N+1],\qquad X\sim\text{Binomial}\!\left(2N-k,\tfrac12\right),
+\label{eq:chance}
+\end{equation}
+by the reflection principle for such walks. Equation~\eqref{eq:chance} is exact if neither industry ever waits for another input. In the net they sometimes do, so $P_k$ is an approximation for its random runs. It gives $P_{14}=@@steam_chance_at_13_weeks@@\%$ at 13 weeks and $P_{28}=@@steam_chance_at_26_weeks@@\%$ at 26 weeks. Section~\ref{sec:ranges} compares these chances with the random runs.
+
+\subsection{The net without self-loops}\label{sec:pure}
+
+The \emph{pure net} is the year-plan net in which every self-loop is replaced by its net effect: with $c_{ij}=\min(\tilde a_{ij},\tilde b_{ij})$, a batch of industry $j$ takes $\tilde a_{ij}-c_{ij}$ from the place of product $i$ and adds $\tilde b_{ij}-c_{ij}$. In terms of the table, the smaller of an industry's use and output of a product is deducted from both.
+
+\begin{proposition}\label{prop:pure}
+The pure net has the same incidence matrix as the year-plan net, the same final demand per batch and the same state equation. Every sequence of firings that the year-plan net can make from an opening stock, the pure net can make from that stock too, through the same markings.
+\end{proposition}
+
+\begin{proof}
+The difference $(\tilde b_{ij}-c_{ij})-(\tilde a_{ij}-c_{ij})$ equals $\tilde b_{ij}-\tilde a_{ij}$, so every firing changes the marking as before, and Equation~\eqref{eq:balance} gives the same $\tilde f$. A batch that is enabled in the year-plan net is enabled in the pure net, because it needs $\tilde a_{ij}-c_{ij}\le\tilde a_{ij}$ tokens.
+\end{proof}
+
+The state equation, and therefore the balance of the table, cannot tell the two nets apart. Their runs differ: in the pure net a batch that adds more of a product than it takes needs none of it in stock, and a batch that takes more than it adds needs only the difference. A run that ends in a deadlock in the year-plan net may therefore go on in the pure net. Section~\ref{sec:pureresults} measures the difference.

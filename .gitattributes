@@ -1,0 +1,3 @@
+# Preserve raw result bytes for reproducibility
+results/*.csv -text
+results/*.json -text

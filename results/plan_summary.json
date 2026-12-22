@@ -1,0 +1,93 @@
+{
+ "80": {
+  "products": 80,
+  "industries": 80,
+  "imported_products": 67,
+  "firings_of_a_completed_run": 7644,
+  "output_trillion_pesos": 36.53947162488166,
+  "imports_trillion_pesos": 7.662209490849463,
+  "intermediate_use_trillion_pesos": 18.2742813667199,
+  "value_added_trillion_pesos": 18.265190258161752,
+  "final_demand_trillion_pesos": 25.92739974901122,
+  "industries_with_more_than_one_product": 79,
+  "largest_imbalance_of_a_product_million_pesos": 0.09655396873131394,
+  "product_with_the_largest_imbalance": "Construction",
+  "every_product_place_is_on_a_path_from_start_to_end": true,
+  "input_links": 2696,
+  "input_links_rounded_to_zero": 22,
+  "percent_of_input_value_on_those_links": 3.556998153711188e-08,
+  "rounding_changes_percent_of_input_value": 3.842471816397381e-05,
+  "output_links_rounded_to_zero": 0,
+  "import_deliveries_rounded_to_zero": 0,
+  "industries_whose_inputs_all_round_to_zero": 0,
+  "smallest_unit_pesos": 0.09999999999999999,
+  "largest_unit_pesos": 100000.0,
+  "one_week_of_stock_trillion_pesos": 0.35142850071549997,
+  "52_weeks_of_stock_trillion_pesos": 18.274282037206003,
+  "self_loops": 540,
+  "industries_with_a_self_loop": 79,
+  "self_loops_in_which_the_batch_takes_more_than_it_adds": 317,
+  "use_through_self_loops_percent_of_input_use": 59.281836215542704,
+  "removed_by_the_pure_net_percent_of_input_use": 31.27082328529339,
+  "one_week_of_stock_pure_net_trillion_pesos": 0.24153391528260001,
+  "examples_of_self_loops": {
+   "Steam": {
+    "takes": 22027,
+    "adds": 306853
+   },
+   "Water supply": {
+    "takes": 39878,
+    "adds": 21262884
+   },
+   "Palay": {
+    "takes": 38851444,
+    "adds": 840908549
+   }
+  },
+  "palay": {
+   "week_of_use": 829893936,
+   "taken_by_manufacture_of_food_products": 790018834,
+   "other_industries_that_add_it": 6,
+   "import_delivery": 1571154
+  }
+ },
+ "240": {
+  "products": 240,
+  "industries": 240,
+  "imported_products": 218,
+  "firings_of_a_completed_run": 23816,
+  "output_trillion_pesos": 36.53947162488165,
+  "imports_trillion_pesos": 7.662209490849463,
+  "intermediate_use_trillion_pesos": 18.2742813667199,
+  "value_added_trillion_pesos": 18.265190258161745,
+  "final_demand_trillion_pesos": 25.92739974901121,
+  "industries_with_more_than_one_product": 239,
+  "largest_imbalance_of_a_product_million_pesos": 0.09655396873131394,
+  "product_with_the_largest_imbalance": "Construction",
+  "every_product_place_is_on_a_path_from_start_to_end": true,
+  "input_links": 12507,
+  "input_links_rounded_to_zero": 72,
+  "percent_of_input_value_on_those_links": 6.538139333613365e-08,
+  "rounding_changes_percent_of_input_value": 2.3479218905265744e-05,
+  "output_links_rounded_to_zero": 0,
+  "import_deliveries_rounded_to_zero": 0,
+  "industries_whose_inputs_all_round_to_zero": 0,
+  "smallest_unit_pesos": 0.01,
+  "largest_unit_pesos": 100000.0,
+  "one_week_of_stock_trillion_pesos": 0.35142849867470005,
+  "52_weeks_of_stock_trillion_pesos": 18.274281931084403,
+  "self_loops": 2151,
+  "industries_with_a_self_loop": 239,
+  "self_loops_in_which_the_batch_takes_more_than_it_adds": 1188,
+  "use_through_self_loops_percent_of_input_use": 48.36393959712638,
+  "removed_by_the_pure_net_percent_of_input_use": 22.707624258264236,
+  "one_week_of_stock_pure_net_trillion_pesos": 0.27162743565919
+ },
+ "80_sector_tables_minus_240_added_up_largest_difference_million_pesos": 9.313225746154785e-10,
+ "from_240_to_80_sectors": {
+  "codes": 240,
+  "groups": 80,
+  "groups_with_a_single_code": 47,
+  "codes_in_manufacture_of_food_products": 23
+ }
+}

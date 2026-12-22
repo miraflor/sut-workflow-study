@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xurl}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage{placeins}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newtheorem{proposition}{Proposition}
+
+\setlength{\emergencystretch}{1.5em}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Can a year of production always be completed?\\[4pt] \large Soundness of a workflow net built from the 2018 Philippine Supply and Use Tables}
+\author{James Matthew Miraflor\\\small CS 292\\\small Third draft}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A supply and use table records what each industry produced and used in a year, but not the order of production. Following \citet{Bonanno1993,Bonanno1995}, this paper reads the 2018 Philippine Supply and Use Tables as a workflow net: every industry works in 52 equal batches from an opening stock. Because the table balances, final demand can be taken as what remains of each product, and the plan of the year then satisfies the state equation at every stock. Whether a run completes the year depends on the stock and on the order of the batches. The net is relaxed sound with one week of intermediate use in stock and sound with 52 weeks; constructed runs reach a deadlock with 51.85 weeks. Of the random runs of the 80-sector net, @@completed_80_at_2@@\% complete the year with 2 weeks of stock and @@completed_80_at_9@@\% with 9 weeks. A self-loop is the need of an industry for a product that it makes itself. When the self-loops are removed, the state equation stays the same and nearly all of these deadlocks disappear: from the same opening stock of 2 weeks, @@completed_pure_80_same_stock_at_2@@\% of random runs complete. For steam, an exact condition gives the only stocks at which a lack of steam can stop a run, and a random walk gives an approximate chance.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+The Philippine Statistics Authority (PSA) publishes a supply and use table for 2018 \citep{PSA2021SUT}. For 240 products and 240 industries, it records how much each industry produced and how much of each product it used during the year. These are yearly totals: the table does not say in which order production happened, or whether another order would also have worked.
+
+Economists usually analyze such a table with equilibrium models. In a general equilibrium model, prices are such that supply equals demand in every market, and all the equations of the economy are satisfied at the same time \citep{ArrowDebreu1954}; the input--output model of \citet{Leontief1936} also solves for all outputs at once. In these models nothing happens before or after anything else: the equations are solved as if instantly. This paper treats production as many \emph{concurrent} processes, that is, processes whose order is not fixed in advance: each one can run whenever its inputs are in stock, and its outputs become inputs for others. Compared with dynamic models of the economy, in which production takes time and stocks pass from one period to the next \citep{KydlandPrescott1982}, both views are timeless. The equilibrium view asks whether the flows of the year are consistent with one another. The concurrent view asks whether the year can be completed step by step from a given stock.
+
+\citet{Bonanno1993,Bonanno1995} showed how to study production as concurrent processes. A production system described by an input matrix and an output matrix can be read as a Petri net: products are places, processes are transitions, and the products in stock are tokens. A process can run only if all its inputs are in stock. In such a net the result can depend on the order of production: from the same stock, one order can continue while another stops.
+
+This paper builds such a net from the 2018 table, combined into 80 products and 80 industries (and, as a check, from PSA's 240 products and 240 industries), and closes it into a \emph{workflow net} \citep{vanderAalst1997,vanderAalst1998}: a net with one start and one end, whose single case is the year. The table does not report stock levels, so the opening stock is the experimental variable, measured in weeks of intermediate use (the use of products by industries as inputs). The paper asks from which opening stock some run completes the year, from which opening stock every run completes it, what share of random runs completes it between these stocks, and which transitions hold a run that reaches a deadlock.
+
+The answers use the soundness properties of workflow nets \citep{vanderAalst2011}. A net is \emph{relaxed sound} if every transition lies on a run that reaches the end, and \emph{sound} if, in addition, no run can reach a marking from which the end cannot be reached (Section~\ref{sec:terms}). The paper proves relaxed soundness for one week of stock and soundness for 52 weeks, and it shows by constructed runs that soundness fails at 51.85 weeks and, for the 80-sector net, at every quarter week of stock from 1 to 51.75 weeks. One week and 52 weeks are stocks that are enough; the smallest stocks with these properties are not determined. Random runs measure the share of runs that complete between these stocks. A z-test for a share is the only statistical tool of the paper: every share comes with the range of values that the test does not reject \citep{Wilson1927}.
+
+The model has no calendar: batches are equal parts of each industry's year, with no seasons, and a batch may fire at any moment at which its inputs are in stock. The results describe what the input structure of the 2018 table requires; they say nothing about how the Philippine economy scheduled its production in 2018.
+
+\paragraph{Related work.} Bonanno's examples are small and built by hand, and his nets have no end; I have not found an application of his model to a national supply and use table. \citet{MolinaGutierrez2015} write the Leontief model as a Petri net to simulate the timing of production cycles, using a symmetric input--output table. \citet{vanderAalst2011} classify the soundness properties of workflow nets and show that they can be decided for nets without special arcs; this paper does not enumerate the markings that the year-plan net can reach, and it uses the structure of the net instead.
+
+% =====================================================================
+\section{A small example}\label{sec:example}
+% =====================================================================
+
+The example has three products (crops, goods and power) and three industries (Farming, Factory and Power plant). Each industry runs 3 batches in the year. Table~\ref{tab:recipes} shows what one batch uses and makes. A batch can run only if all of its inputs are in stock; it then takes its inputs from the stock and adds its output.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The small example: inputs and output of one batch of each industry.}
+\label{tab:recipes}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Batch & Crops used & Goods used & Power used & Output\\
+\midrule
+Farming & 1 & 1 & 2 & 6 crops\\
+Factory & 2 & 1 & 2 & 6 goods\\
+Power plant & 1 & 2 & 1 & 6 power\\
+\midrule
+One batch of each & 4 & 4 & 5 & 6 of each\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Orders A and B.} Start with the stock (crops, goods, power) $=(4,4,5)$, exactly the inputs of one batch of each industry.
+\begin{itemize}[leftmargin=*]
+\item \emph{Order A}: Power plant, Farming, Factory, repeated three times. After each round the stock is $(6,6,6)$, then $(8,8,7)$, then $(10,10,8)$. All 9 batches run. The final stock is the opening stock plus $(6,6,3)$, which is what the year delivers to final users.
+\item \emph{Order B}: Factory, Factory. The stock becomes $(2,9,3)$ and then $(0,14,1)$. No crops are left, and every batch needs crops, so nothing can run. Seven batches are left, and the year stops.
+\end{itemize}
+Both orders start from the same stock and use the same recipes, and the plan of the year is the same for both: 9 batches that use $(12,12,15)$ and make $(18,18,18)$. Only order A completes the plan. Order B fires 2 of the 9 batches.
+
+\paragraph{Completion by opening stock.} The 9 batches can be arranged in $9!/(3!\,3!\,3!)=1{,}680$ orders. From a given stock, an order can run to the end, or reach a stock at which no batch can run (a deadlock), or ask for a batch that cannot run yet while another batch can. An order of the last kind is not allowed by the stock: it is not a run, and it is not a deadlock. Table~\ref{tab:toystock} counts the orders of each kind and gives the share of random runs that complete. A random run simulates one year, and each of its steps picks one of the batches that can run, with equal chances. Each stock is also given in batches of use, where one batch of use is the input of one batch of each industry: $(4,4,5)$ is one batch of use. Section~\ref{sec:stock} measures the stock of the 2018 net in the same way.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The small example: orders and random runs by opening stock (exact counts over the 1{,}680 orders).}
+\label{tab:toystock}
+\setlength{\tabcolsep}{4.5pt}
+%%TABLE:small_example%%
+\end{table}
+
+From $(3,3,4)$ no order runs to the end. From $(4,4,5)$ some orders do, and others reach a deadlock. From $(10,10,13)$ every order runs to the end. More stock does not always help: from $(10,10,9)$ no deadlock can be reached, but from $(10,10,10)$ 80 orders reach one. With 10 units of power, the order Farming, Farming, Farming, Factory, Factory uses all the power, and then neither the last Factory batch nor the Power plant can run. With 9 units, the second Factory batch cannot run, so the Power plant runs instead and the year continues. The share of random runs that complete can also fall when the stock grows: it is @@small_example_completed_from_6_6_7@@\% from $(6,6,7)$ and @@small_example_completed_from_6_6_8@@\% from $(6,6,8)$. For this reason the paper treats each stock separately.
+
+% =====================================================================
+\section{Petri-net terms}\label{sec:terms}
+% =====================================================================
+
+Table~\ref{tab:terms} lists the basic terms \citep{Murata1989,vanderAalst1997}. The rest of this section adds the properties that the paper proves or measures, each with its case in the small example.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Petri-net terms and their meaning in this paper.}
+\label{tab:terms}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+Term & Meaning\\
+\midrule
+Place & A product (drawn as a circle). The net also has a few bookkeeping places, such as counters.\\
+Transition & A batch of an industry, an import delivery, or the opening or closing of the year (drawn as a rectangle).\\
+Token & One unit of a product in stock.\\
+Marking & The number of tokens in every place at a given moment. For the product places, this is the stock.\\
+Enabled & A transition is enabled when every input place holds at least the tokens that the transition takes from it.\\
+Firing & Running an enabled transition once: its inputs are taken away and its outputs are added.\\
+Run & A sequence of firings, each made from the marking left by the one before. In this paper a run is one simulated year, and it goes on until no transition is enabled, unless the text says that a rule stops it earlier.\\
+Deadlock & A marking at which no transition is enabled. In this paper the word is used for a deadlock with batches still left: the year stops.\\
+Workflow net & A net with one start place and one end place, in which every place and transition lies on a path from start to end. One token in the start place is one case (here, the year).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The state equation.} Let the matrix $A$ contain the tokens that every transition takes from every place, and $B$ the tokens that it adds. The matrix $B-A$ is the \emph{incidence matrix} of the net. If a run starts from the marking $z_0$ and fires each transition $t$ a number of times $x_t$, it ends in the marking
+\begin{equation}
+z'=z_0+(B-A)\,x ,
+\label{eq:state}
+\end{equation}
+whatever the order of the firings \citep{Murata1989,Bonanno1995}. Equation~\eqref{eq:state} is the state equation. It is a condition on totals. In the small example, the plan $x=(3,3,3)$ gives $z'=z_0+(6,6,3)$ from any opening stock. The equation has this solution from $(4,4,5)$, where order A completes the plan and order B stops, and it has the same solution from $(3,3,4)$, where no order completes the plan (Table~\ref{tab:toystock}). Every run satisfies the state equation with its numbers of firings. The converse does not hold: that the plan solves the equation does not show that a run can fire the plan.
+
+\paragraph{Self-loops.} A place and a transition form a \emph{self-loop} when the transition both takes tokens from the place and adds tokens to it. A net without self-loops is called \emph{pure}. The incidence matrix records only the difference $B-A$, so it does not show a self-loop: a transition that takes 2 tokens from a place and adds 6 has the same column as a transition that takes none and adds 4. The transition that takes 2 tokens needs them in the place before it can fire, and the other transition needs none. The small example has self-loops: each of its industries uses one unit of the product that it makes (Table~\ref{tab:recipes}). The 2018 net has many, because most industries use some of a product that they also make (Section~\ref{sec:loops}).
+
+\paragraph{Siphons.} A \emph{siphon} is a set of places such that every transition that adds tokens to the set also takes tokens from it. An empty siphon stays empty \citep{Murata1989}. With weighted arcs this can happen earlier: if every transition that adds tokens to the set needs more tokens from a place of the set than that place holds, no firing can ever add tokens to the set again. A place with a self-loop is a siphon by itself if the transition of the self-loop is the only one that adds tokens to the place. Order B of the small example ends in this way, with no crops left for Farming, and Section~\ref{sec:steam} gives the case of steam.
+
+\paragraph{Soundness.} For a workflow net, write $[i]$ for the marking with one token in the start place and $[o]$ for the marking with one token in the end place. \citet{vanderAalst2011} define the following properties, among others.
+\begin{itemize}[leftmargin=*]
+\item The net is \emph{sound} (their Definition~5.1) if the following conditions hold. From every marking that a run from $[i]$ can reach, $[o]$ can still be reached. A marking with a token in the end place has no token elsewhere. Every transition is enabled at some marking that a run from $[i]$ can reach. Section~\ref{sec:exact} shows that, from one week of stock, the year-plan net is sound exactly when no run reaches a deadlock.
+\item The net is \emph{relaxed sound} (their Definition~5.6) if for every transition there is a run from $[i]$ that fires it and from whose marking $[o]$ can still be reached. Other runs may reach a deadlock.
+\end{itemize}
+A sound net is relaxed sound. In the small example, with the opening stock as part of the net, the net is relaxed sound from $(4,4,5)$, because order A fires every batch and reaches the end, and it is not sound, because order B reaches a deadlock. From $(10,10,13)$ and from $(10,10,9)$ it is sound. From $(3,3,4)$ it is not relaxed sound.
+
+\paragraph{Evidence for each property.} All these properties can be decided for a workflow net \citep{vanderAalst2011}, but the 2018 net can reach far too many markings to explore them. The paper uses proofs, constructed runs and random runs. A proof settles a property for all runs at once (Propositions~\ref{prop:state} and~\ref{prop:sound}) or gives a run that has it (Proposition~\ref{prop:relaxed}). A single run that reaches a deadlock proves that the net is not sound at that stock; such a run can be constructed by a rule, or found among random runs. Random runs measure how often a run chosen with equal chances at every step completes the year. A share of 100\% among random runs does not prove soundness: with 35 weeks of stock none of 100{,}000 random runs reached a deadlock, and a constructed run reaches one at that stock (Section~\ref{sec:constructed}).

@@ -1,0 +1,650 @@
+{
+ "completion_by_stock__year_plan_80__2_weeks": {
+  "net": "year_plan_80",
+  "weeks": "2",
+  "runs": 10000,
+  "stopped_runs": 9010,
+  "runs_by_kind_of_group": {
+   "several industries that wait for one another": 5717,
+   "one industry that lacks a product it makes itself": 3293
+  },
+  "groups_by_kind": {
+   "several industries that wait for one another": 5717,
+   "one industry that lacks a product it makes itself": 3293
+  },
+  "groups_of_one_industry__which_industry": {
+   "Water supply": 3116,
+   "Support activities to agriculture, forestry and fishing": 60,
+   "Palay": 48,
+   "Land transport": 42,
+   "Abaca": 13,
+   "Stone quarrying, and other mining and quarrying": 10,
+   "Real estate": 1,
+   "Fishing and aquaculture": 1,
+   "Livestock": 1,
+   "Public human health": 1
+  },
+  "number_of_groups_per_run": {
+   "1": 9010
+  },
+  "runs_held_by_steam": 14,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "2": 14
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 48,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "3": 48
+  }
+ },
+ "completion_by_stock__year_plan_80__4_weeks": {
+  "net": "year_plan_80",
+  "weeks": "4",
+  "runs": 10000,
+  "stopped_runs": 5591,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 1621,
+   "several industries that wait for one another": 3970
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 1621,
+   "several industries that wait for one another": 3970
+  },
+  "groups_of_one_industry__which_industry": {
+   "Water supply": 1140,
+   "Support activities to agriculture, forestry and fishing": 278,
+   "Palay": 117,
+   "Land transport": 51,
+   "Abaca": 26,
+   "Stone quarrying, and other mining and quarrying": 7,
+   "Manufacture of coke and refined petroleum products": 1,
+   "Corn": 1
+  },
+  "number_of_groups_per_run": {
+   "1": 5591
+  },
+  "runs_held_by_steam": 4,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "4": 4
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 117,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "5": 117
+  }
+ },
+ "completion_by_stock__year_plan_80__9_weeks": {
+  "net": "year_plan_80",
+  "weeks": "9",
+  "runs": 10000,
+  "stopped_runs": 716,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 364,
+   "several industries that wait for one another": 352
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 364,
+   "several industries that wait for one another": 352
+  },
+  "groups_of_one_industry__which_industry": {
+   "Support activities to agriculture, forestry and fishing": 304,
+   "Water supply": 38,
+   "Corn": 14,
+   "Abaca": 5,
+   "Palay": 2,
+   "Stone quarrying, and other mining and quarrying": 1
+  },
+  "number_of_groups_per_run": {
+   "1": 716
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 2,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "10": 2
+  }
+ },
+ "completion_by_stock__year_plan_80__13_weeks": {
+  "net": "year_plan_80",
+  "weeks": "13",
+  "runs": 10000,
+  "stopped_runs": 1446,
+  "runs_by_kind_of_group": {
+   "several industries that wait for one another": 92,
+   "one industry that lacks a product it makes itself": 1354
+  },
+  "groups_by_kind": {
+   "several industries that wait for one another": 92,
+   "one industry that lacks a product it makes itself": 1363
+  },
+  "groups_of_one_industry__which_industry": {
+   "Steam": 1317,
+   "Support activities to agriculture, forestry and fishing": 41,
+   "Water supply": 4,
+   "Abaca": 1
+  },
+  "number_of_groups_per_run": {
+   "1": 1437,
+   "2": 9
+  },
+  "runs_held_by_steam": 1402,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "14": 1402
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 1402,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {
+   "14": 1402
+  },
+  "of_those_runs__held_by_steam": 1402,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "completion_by_stock__year_plan_240__13_weeks": {
+  "net": "year_plan_240",
+  "weeks": "13",
+  "runs": 10000,
+  "stopped_runs": 1598,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 1465,
+   "several industries that wait for one another": 129,
+   "groups of more than one kind": 4
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 1493,
+   "several industries that wait for one another": 133
+  },
+  "groups_of_one_industry__which_industry": {
+   "Steam and hot water supply; and manufacture and distribution of gas": 1314,
+   "Growing of palay": 144,
+   "Support activities to agriculture, forestry and fishing": 18,
+   "Growing of corn": 9,
+   "Water collection, treatment and supply": 5,
+   "Growing of abaca": 1,
+   "Growing of sugarcane including muscovado sugar-making in the farm": 1,
+   "Growing of coconut including copra": 1
+  },
+  "number_of_groups_per_run": {
+   "1": 1570,
+   "2": 28
+  },
+  "runs_held_by_steam": 1406,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "14": 1406
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 1411,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {
+   "14": 1411
+  },
+  "of_those_runs__held_by_steam": 1406,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 5
+ },
+ "pure_net__pure_80__1_weeks": {
+  "net": "pure_80",
+  "weeks": "1",
+  "runs": 10000,
+  "stopped_runs": 770,
+  "runs_by_kind_of_group": {
+   "several industries that wait for one another": 770
+  },
+  "groups_by_kind": {
+   "several industries that wait for one another": 770
+  },
+  "groups_of_one_industry__which_industry": {},
+  "number_of_groups_per_run": {
+   "1": 770
+  },
+  "runs_held_by_steam": 3,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "1": 3
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "pure_net__pure_80__2_weeks": {
+  "net": "pure_80",
+  "weeks": "2",
+  "runs": 10000,
+  "stopped_runs": 156,
+  "runs_by_kind_of_group": {
+   "several industries that wait for one another": 156
+  },
+  "groups_by_kind": {
+   "several industries that wait for one another": 156
+  },
+  "groups_of_one_industry__which_industry": {},
+  "number_of_groups_per_run": {
+   "1": 156
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "pure_net__pure_80__4_weeks": {
+  "net": "pure_80",
+  "weeks": "4",
+  "runs": 10000,
+  "stopped_runs": 55,
+  "runs_by_kind_of_group": {
+   "several industries that wait for one another": 55
+  },
+  "groups_by_kind": {
+   "several industries that wait for one another": 55
+  },
+  "groups_of_one_industry__which_industry": {},
+  "number_of_groups_per_run": {
+   "1": 55
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "pure_net__pure_80__9_weeks": {
+  "net": "pure_80",
+  "weeks": "9",
+  "runs": 10000,
+  "stopped_runs": 1,
+  "runs_by_kind_of_group": {
+   "several industries that wait for one another": 1
+  },
+  "groups_by_kind": {
+   "several industries that wait for one another": 1
+  },
+  "groups_of_one_industry__which_industry": {},
+  "number_of_groups_per_run": {
+   "1": 1
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "rare_deadlocks__year_plan_80__17_weeks": {
+  "net": "year_plan_80",
+  "weeks": "17",
+  "runs": 100000,
+  "stopped_runs": 20,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 19,
+   "several industries that wait for one another": 1
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 19,
+   "several industries that wait for one another": 1
+  },
+  "groups_of_one_industry__which_industry": {
+   "Support activities to agriculture, forestry and fishing": 16,
+   "Water supply": 2,
+   "Abaca": 1
+  },
+  "number_of_groups_per_run": {
+   "1": 20
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "rare_deadlocks__year_plan_80__26_weeks": {
+  "net": "year_plan_80",
+  "weeks": "26",
+  "runs": 100000,
+  "stopped_runs": 143,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 143
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 143
+  },
+  "groups_of_one_industry__which_industry": {
+   "Steam": 143
+  },
+  "number_of_groups_per_run": {
+   "1": 143
+  },
+  "runs_held_by_steam": 143,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "28": 143
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 143,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {
+   "28": 143
+  },
+  "of_those_runs__held_by_steam": 143,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "steam_ranges__year_plan_80__16.75_weeks": {
+  "net": "year_plan_80",
+  "weeks": "16.75",
+  "runs": 10000,
+  "stopped_runs": 523,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 523
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 523
+  },
+  "groups_of_one_industry__which_industry": {
+   "Steam": 520,
+   "Support activities to agriculture, forestry and fishing": 3
+  },
+  "number_of_groups_per_run": {
+   "1": 523
+  },
+  "runs_held_by_steam": 520,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "18": 520
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 520,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {
+   "18": 520
+  },
+  "of_those_runs__held_by_steam": 520,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "steam_ranges__year_plan_80__19.5_weeks": {
+  "net": "year_plan_80",
+  "weeks": "19.5",
+  "runs": 10000,
+  "stopped_runs": 192,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 192
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 192
+  },
+  "groups_of_one_industry__which_industry": {
+   "Steam": 192
+  },
+  "number_of_groups_per_run": {
+   "1": 192
+  },
+  "runs_held_by_steam": 192,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "21": 192
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 192,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {
+   "21": 192
+  },
+  "of_those_runs__held_by_steam": 192,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "steam_ranges__year_plan_80__23.25_weeks": {
+  "net": "year_plan_80",
+  "weeks": "23.25",
+  "runs": 10000,
+  "stopped_runs": 43,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 43
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 43
+  },
+  "groups_of_one_industry__which_industry": {
+   "Steam": 41,
+   "Palay": 2
+  },
+  "number_of_groups_per_run": {
+   "1": 43
+  },
+  "runs_held_by_steam": 41,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "25": 41
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 41,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {
+   "25": 41
+  },
+  "of_those_runs__held_by_steam": 41,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 2,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "25": 2
+  }
+ },
+ "steam_ranges__year_plan_80__26.95_weeks": {
+  "net": "year_plan_80",
+  "weeks": "26.95",
+  "runs": 10000,
+  "stopped_runs": 8,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 8
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 8
+  },
+  "groups_of_one_industry__which_industry": {
+   "Steam": 8
+  },
+  "number_of_groups_per_run": {
+   "1": 8
+  },
+  "runs_held_by_steam": 8,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {
+   "29": 8
+  },
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 8,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {
+   "29": 8
+  },
+  "of_those_runs__held_by_steam": 8,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "steam_ranges__year_plan_80__29.75_weeks": {
+  "net": "year_plan_80",
+  "weeks": "29.75",
+  "runs": 10000,
+  "stopped_runs": 0,
+  "runs_by_kind_of_group": {},
+  "groups_by_kind": {},
+  "groups_of_one_industry__which_industry": {},
+  "number_of_groups_per_run": {},
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "palay__year_plan_80__13.5_weeks": {
+  "net": "year_plan_80",
+  "weeks": "13.5",
+  "runs": 10000,
+  "stopped_runs": 74,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 61,
+   "several industries that wait for one another": 13
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 61,
+   "several industries that wait for one another": 13
+  },
+  "groups_of_one_industry__which_industry": {
+   "Palay": 32,
+   "Support activities to agriculture, forestry and fishing": 25,
+   "Water supply": 4
+  },
+  "number_of_groups_per_run": {
+   "1": 74
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 32,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "15": 32
+  }
+ },
+ "palay__year_plan_80__14.25_weeks": {
+  "net": "year_plan_80",
+  "weeks": "14.25",
+  "runs": 10000,
+  "stopped_runs": 26,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 24,
+   "several industries that wait for one another": 2
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 24,
+   "several industries that wait for one another": 2
+  },
+  "groups_of_one_industry__which_industry": {
+   "Support activities to agriculture, forestry and fishing": 13,
+   "Corn": 6,
+   "Water supply": 5
+  },
+  "number_of_groups_per_run": {
+   "1": 26
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 0,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {}
+ },
+ "palay__year_plan_80__14.5_weeks": {
+  "net": "year_plan_80",
+  "weeks": "14.5",
+  "runs": 10000,
+  "stopped_runs": 131,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 128,
+   "several industries that wait for one another": 3
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 128,
+   "several industries that wait for one another": 3
+  },
+  "groups_of_one_industry__which_industry": {
+   "Palay": 116,
+   "Support activities to agriculture, forestry and fishing": 10,
+   "Abaca": 2
+  },
+  "number_of_groups_per_run": {
+   "1": 131
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 116,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "16": 116
+  }
+ },
+ "palay__year_plan_80__14.75_weeks": {
+  "net": "year_plan_80",
+  "weeks": "14.75",
+  "runs": 10000,
+  "stopped_runs": 18,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 15,
+   "several industries that wait for one another": 3
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 15,
+   "several industries that wait for one another": 3
+  },
+  "groups_of_one_industry__which_industry": {
+   "Support activities to agriculture, forestry and fishing": 8,
+   "Water supply": 3,
+   "Corn": 2,
+   "Palay": 2
+  },
+  "number_of_groups_per_run": {
+   "1": 18
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 2,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "16": 2
+  }
+ },
+ "palay__year_plan_80__15.5_weeks": {
+  "net": "year_plan_80",
+  "weeks": "15.5",
+  "runs": 10000,
+  "stopped_runs": 64,
+  "runs_by_kind_of_group": {
+   "one industry that lacks a product it makes itself": 64
+  },
+  "groups_by_kind": {
+   "one industry that lacks a product it makes itself": 64
+  },
+  "groups_of_one_industry__which_industry": {
+   "Palay": 59,
+   "Support activities to agriculture, forestry and fishing": 3,
+   "Abaca": 1,
+   "Water supply": 1
+  },
+  "number_of_groups_per_run": {
+   "1": 64
+  },
+  "runs_held_by_steam": 0,
+  "in_those_runs__batches_of_electricity_ahead_of_steam": {},
+  "runs_that_end_with_too_little_steam_for_a_batch_of_steam": 0,
+  "in_those_runs_too__batches_of_electricity_ahead_of_steam": {},
+  "of_those_runs__held_by_steam": 0,
+  "of_those_runs__not_held_by_steam_and_steam_lacks_another_product_too": 0,
+  "runs_held_by_palay": 59,
+  "in_those_runs__batches_of_food_manufacture_ahead_of_palay": {
+   "17": 59
+  }
+ }
+}

@@ -1,13 +1,29 @@
 # Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.ipynb_checkpoints/
 .venv/
 venv/
 
-# Results of run.py (made again by running it)
-results*/
+# The compiled simulator (step 4 compiles it again from code/simulator.c)
+code/simulator
+code/simulator.exe
+
+# The big working files of the results. Steps 2 and 4 make them again.
+# The small result files in results/ ARE kept in the repository:
+# the paper is written from them.
+results/plans/
+results/runs/
+
+# Results of the earlier version of the code, if they are still on your disk
+results80/
+results/paths/
+results/waits/
+results/analysis_*/
+
+# Working files of LaTeX
+paper/*.aux
+paper/*.log
+paper/*.out
 
 # Other
 .DS_Store

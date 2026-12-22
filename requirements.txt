@@ -1,9 +1,12 @@
-# Tested with Python 3.13, numpy 2.5, scipy 1.18, joblib 1.6, networkx 3.7,
-# openpyxl 3.1, matplotlib 3.11 and pytest 9.1.
-numpy>=1.17        # random Generator, arrays
-scipy              # t distribution, Kendall tau
-joblib             # several processor cores
-networkx           # cycle check of the DAGs
-openpyxl           # only make_tables.py (reads PSA's workbook)
-matplotlib         # optional: the figure sequence.png
-pytest             # optional: the quick checks
+# What the code needs. Install with:  pip install -r requirements.txt
+#
+# Tested with Python 3.13, numpy 2.5 and matplotlib 3.11.
+numpy              # arrays: the plans, the groups that hold a run
+matplotlib         # only step 8: the figure of the paper
+
+# Also needed, but not Python packages:
+#   gcc        a C compiler, for step 4 (the simulator)
+#   pdflatex   optional, for step 10 (the PDF of the paper)
+#
+# The two scripts that made the CSV tables from PSA's workbooks (make_tables.py and
+# make_tables80.py, unchanged from the earlier version) also need:  openpyxl

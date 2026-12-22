@@ -1,0 +1,9 @@
+crops,goods,power,batches_of_use,orders_that_complete,orders_that_reach_a_deadlock,orders_that_are_not_allowed,a_deadlock_can_be_reached,random_runs_that_complete_percent,property_of_the_net
+3,3,4,0.75,0,1400,280,yes,0.0,not relaxed sound
+4,4,5,1,360,760,560,yes,21.39917695473251,relaxed sound
+6,6,7,,1046,356,278,yes,63.2201646090535,relaxed sound
+6,6,8,1.5,1122,470,88,yes,57.407407407407405,relaxed sound
+9,9,12,2.25,1620,60,0,yes,84.25925925925925,relaxed sound
+10,10,9,,1600,0,80,no,100.0,sound
+10,10,10,,1600,80,0,yes,89.50617283950618,relaxed sound
+10,10,13,2.5,1680,0,0,no,100.0,sound

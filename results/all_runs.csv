@@ -1,0 +1,401 @@
+experiment,group,net,weeks,runs,seed,rule,first,last,opening_stock_from,completed,stopped,fewest_firings_in_a_stopped_run,firings_of_a_completed_run
+completion_by_stock__year_plan_80__1_weeks,completion_by_stock,year_plan_80,1,10000,12345,random,,,,88,9912,3525,7644
+completion_by_stock__year_plan_240__1_weeks,completion_by_stock,year_plan_240,1,10000,2401,random,,,,2,9998,11634,23816
+completion_by_stock__year_plan_80__2_weeks,completion_by_stock,year_plan_80,2,10000,12345,random,,,,990,9010,3574,7644
+completion_by_stock__year_plan_240__2_weeks,completion_by_stock,year_plan_240,2,10000,2401,random,,,,284,9716,11828,23816
+completion_by_stock__year_plan_80__4_weeks,completion_by_stock,year_plan_80,4,10000,12345,random,,,,4409,5591,3701,7644
+completion_by_stock__year_plan_240__4_weeks,completion_by_stock,year_plan_240,4,10000,2401,random,,,,2828,7172,12361,23816
+completion_by_stock__year_plan_80__9_weeks,completion_by_stock,year_plan_80,9,10000,12345,random,,,,9284,716,4225,7644
+completion_by_stock__year_plan_240__9_weeks,completion_by_stock,year_plan_240,9,10000,2401,random,,,,8706,1294,13586,23816
+completion_by_stock__year_plan_80__13_weeks,completion_by_stock,year_plan_80,13,10000,12345,random,,,,8554,1446,4923,7644
+completion_by_stock__year_plan_240__13_weeks,completion_by_stock,year_plan_240,13,10000,2401,random,,,,8402,1598,16105,23816
+completion_by_stock__year_plan_80__17_weeks,completion_by_stock,year_plan_80,17,10000,12345,random,,,,9997,3,7448,7644
+completion_by_stock__year_plan_240__17_weeks,completion_by_stock,year_plan_240,17,10000,2401,random,,,,9998,2,23705,23816
+completion_by_stock__year_plan_80__22_weeks,completion_by_stock,year_plan_80,22,10000,12345,random,,,,10000,0,,7644
+completion_by_stock__year_plan_240__22_weeks,completion_by_stock,year_plan_240,22,10000,2401,random,,,,10000,0,,23816
+completion_by_stock__year_plan_80__26_weeks,completion_by_stock,year_plan_80,26,10000,12345,random,,,,9989,11,7588,7644
+completion_by_stock__year_plan_240__26_weeks,completion_by_stock,year_plan_240,26,10000,2401,random,,,,9987,13,23736,23816
+completion_by_stock__year_plan_80__35_weeks,completion_by_stock,year_plan_80,35,10000,12345,random,,,,10000,0,,7644
+completion_by_stock__year_plan_240__35_weeks,completion_by_stock,year_plan_240,35,10000,2401,random,,,,10000,0,,23816
+completion_by_stock__year_plan_80__52_weeks,completion_by_stock,year_plan_80,52,10000,12345,random,,,,10000,0,,7644
+completion_by_stock__year_plan_240__52_weeks,completion_by_stock,year_plan_240,52,10000,2401,random,,,,10000,0,,23816
+pure_net__pure_80__1_weeks,pure_net,pure_80,1,10000,12345,random,,,,9230,770,3556,7644
+pure_net__pure_240__1_weeks,pure_net,pure_240,1,10000,2401,random,,,,7983,2017,11927,23816
+pure_net__pure_80__2_weeks,pure_net,pure_80,2,10000,12345,random,,,,9844,156,3677,7644
+pure_net__pure_240__2_weeks,pure_net,pure_240,2,10000,2401,random,,,,9473,527,12570,23816
+pure_net__pure_80__4_weeks,pure_net,pure_80,4,10000,12345,random,,,,9945,55,4361,7644
+pure_net__pure_240__4_weeks,pure_net,pure_240,4,10000,2401,random,,,,9895,105,14357,23816
+pure_net__pure_80__9_weeks,pure_net,pure_80,9,10000,12345,random,,,,9999,1,7150,7644
+pure_net__pure_240__9_weeks,pure_net,pure_240,9,10000,2401,random,,,,9995,5,20633,23816
+pure_net__pure_80__13_weeks,pure_net,pure_80,13,10000,12345,random,,,,10000,0,,7644
+pure_net__pure_240__13_weeks,pure_net,pure_240,13,10000,2401,random,,,,10000,0,,23816
+pure_net__pure_80__17_weeks,pure_net,pure_80,17,10000,12345,random,,,,10000,0,,7644
+pure_net__pure_240__17_weeks,pure_net,pure_240,17,10000,2401,random,,,,10000,0,,23816
+pure_net__pure_80__22_weeks,pure_net,pure_80,22,10000,12345,random,,,,10000,0,,7644
+pure_net__pure_240__22_weeks,pure_net,pure_240,22,10000,2401,random,,,,10000,0,,23816
+pure_net__pure_80__26_weeks,pure_net,pure_80,26,10000,12345,random,,,,10000,0,,7644
+pure_net__pure_240__26_weeks,pure_net,pure_240,26,10000,2401,random,,,,10000,0,,23816
+pure_net__pure_80__35_weeks,pure_net,pure_80,35,10000,12345,random,,,,10000,0,,7644
+pure_net__pure_240__35_weeks,pure_net,pure_240,35,10000,2401,random,,,,10000,0,,23816
+pure_net__pure_80__52_weeks,pure_net,pure_80,52,10000,12345,random,,,,10000,0,,7644
+pure_net__pure_240__52_weeks,pure_net,pure_240,52,10000,2401,random,,,,10000,0,,23816
+pure_net_same_opening_stock__pure_80__1_weeks,pure_net_same_opening_stock,pure_80,1,10000,12345,random,,,year_plan_80,9668,332,3587,7644
+pure_net_same_opening_stock__pure_240__1_weeks,pure_net_same_opening_stock,pure_240,1,10000,2401,random,,,year_plan_240,8813,1187,11901,23816
+pure_net_same_opening_stock__pure_80__2_weeks,pure_net_same_opening_stock,pure_80,2,10000,12345,random,,,year_plan_80,9906,94,3703,7644
+pure_net_same_opening_stock__pure_240__2_weeks,pure_net_same_opening_stock,pure_240,2,10000,2401,random,,,year_plan_240,9676,324,12641,23816
+pure_net_same_opening_stock__pure_80__4_weeks,pure_net_same_opening_stock,pure_80,4,10000,12345,random,,,year_plan_80,9966,34,4408,7644
+pure_net_same_opening_stock__pure_240__4_weeks,pure_net_same_opening_stock,pure_240,4,10000,2401,random,,,year_plan_240,9938,62,13091,23816
+pure_net_same_opening_stock__pure_80__9_weeks,pure_net_same_opening_stock,pure_80,9,10000,12345,random,,,year_plan_80,10000,0,,7644
+pure_net_same_opening_stock__pure_240__9_weeks,pure_net_same_opening_stock,pure_240,9,10000,2401,random,,,year_plan_240,9999,1,23165,23816
+pure_net_same_opening_stock__pure_80__13_weeks,pure_net_same_opening_stock,pure_80,13,10000,12345,random,,,year_plan_80,10000,0,,7644
+pure_net_same_opening_stock__pure_240__13_weeks,pure_net_same_opening_stock,pure_240,13,10000,2401,random,,,year_plan_240,10000,0,,23816
+rare_deadlocks__year_plan_80__17_weeks,rare_deadlocks,year_plan_80,17,100000,4242,random,,,,99980,20,6446,7644
+rare_deadlocks__year_plan_80__22_weeks,rare_deadlocks,year_plan_80,22,100000,4242,random,,,,99999,1,7528,7644
+rare_deadlocks__year_plan_80__26_weeks,rare_deadlocks,year_plan_80,26,100000,4242,random,,,,99857,143,7584,7644
+rare_deadlocks__year_plan_80__26.140625_weeks,rare_deadlocks,year_plan_80,26.140625,100000,4242,random,,,,99999,1,7610,7644
+rare_deadlocks__year_plan_80__35_weeks,rare_deadlocks,year_plan_80,35,100000,4242,random,,,,100000,0,,7644
+every_quarter_week__year_plan_80__1_weeks,every_quarter_week,year_plan_80,1,2000,31337,random,,,,21,1979,3528,7644
+every_quarter_week__year_plan_80__1.25_weeks,every_quarter_week,year_plan_80,1.25,2000,31337,random,,,,61,1939,3534,7644
+every_quarter_week__year_plan_80__1.5_weeks,every_quarter_week,year_plan_80,1.5,2000,31337,random,,,,77,1923,3556,7644
+every_quarter_week__year_plan_80__1.75_weeks,every_quarter_week,year_plan_80,1.75,2000,31337,random,,,,149,1851,3580,7644
+every_quarter_week__year_plan_80__2_weeks,every_quarter_week,year_plan_80,2,2000,31337,random,,,,220,1780,3592,7644
+every_quarter_week__year_plan_80__2.25_weeks,every_quarter_week,year_plan_80,2.25,2000,31337,random,,,,273,1727,3610,7644
+every_quarter_week__year_plan_80__2.5_weeks,every_quarter_week,year_plan_80,2.5,2000,31337,random,,,,355,1645,3635,7644
+every_quarter_week__year_plan_80__2.75_weeks,every_quarter_week,year_plan_80,2.75,2000,31337,random,,,,437,1563,3638,7644
+every_quarter_week__year_plan_80__3_weeks,every_quarter_week,year_plan_80,3,2000,31337,random,,,,534,1466,3667,7644
+every_quarter_week__year_plan_80__3.25_weeks,every_quarter_week,year_plan_80,3.25,2000,31337,random,,,,657,1343,3680,7644
+every_quarter_week__year_plan_80__3.5_weeks,every_quarter_week,year_plan_80,3.5,2000,31337,random,,,,748,1252,3689,7644
+every_quarter_week__year_plan_80__3.75_weeks,every_quarter_week,year_plan_80,3.75,2000,31337,random,,,,271,1729,3706,7644
+every_quarter_week__year_plan_80__4_weeks,every_quarter_week,year_plan_80,4,2000,31337,random,,,,906,1094,3725,7644
+every_quarter_week__year_plan_80__4.25_weeks,every_quarter_week,year_plan_80,4.25,2000,31337,random,,,,969,1031,3723,7644
+every_quarter_week__year_plan_80__4.5_weeks,every_quarter_week,year_plan_80,4.5,2000,31337,random,,,,1028,972,3798,7644
+every_quarter_week__year_plan_80__4.75_weeks,every_quarter_week,year_plan_80,4.75,2000,31337,random,,,,1142,858,3812,7644
+every_quarter_week__year_plan_80__5_weeks,every_quarter_week,year_plan_80,5,2000,31337,random,,,,1145,855,3824,7644
+every_quarter_week__year_plan_80__5.25_weeks,every_quarter_week,year_plan_80,5.25,2000,31337,random,,,,1272,728,3883,7644
+every_quarter_week__year_plan_80__5.5_weeks,every_quarter_week,year_plan_80,5.5,2000,31337,random,,,,1335,665,3856,7644
+every_quarter_week__year_plan_80__5.75_weeks,every_quarter_week,year_plan_80,5.75,2000,31337,random,,,,1363,637,3869,7644
+every_quarter_week__year_plan_80__6_weeks,every_quarter_week,year_plan_80,6,2000,31337,random,,,,1427,573,3924,7644
+every_quarter_week__year_plan_80__6.25_weeks,every_quarter_week,year_plan_80,6.25,2000,31337,random,,,,1508,492,3940,7644
+every_quarter_week__year_plan_80__6.5_weeks,every_quarter_week,year_plan_80,6.5,2000,31337,random,,,,816,1184,3957,7644
+every_quarter_week__year_plan_80__6.75_weeks,every_quarter_week,year_plan_80,6.75,2000,31337,random,,,,1571,429,4069,7644
+every_quarter_week__year_plan_80__7_weeks,every_quarter_week,year_plan_80,7,2000,31337,random,,,,1651,349,4120,7644
+every_quarter_week__year_plan_80__7.25_weeks,every_quarter_week,year_plan_80,7.25,2000,31337,random,,,,1668,332,4007,7644
+every_quarter_week__year_plan_80__7.5_weeks,every_quarter_week,year_plan_80,7.5,2000,31337,random,,,,1694,306,3981,7644
+every_quarter_week__year_plan_80__7.75_weeks,every_quarter_week,year_plan_80,7.75,2000,31337,random,,,,1723,277,3998,7644
+every_quarter_week__year_plan_80__8_weeks,every_quarter_week,year_plan_80,8,2000,31337,random,,,,1757,243,4045,7644
+every_quarter_week__year_plan_80__8.25_weeks,every_quarter_week,year_plan_80,8.25,2000,31337,random,,,,1797,203,4280,7644
+every_quarter_week__year_plan_80__8.5_weeks,every_quarter_week,year_plan_80,8.5,2000,31337,random,,,,1796,204,4260,7644
+every_quarter_week__year_plan_80__8.75_weeks,every_quarter_week,year_plan_80,8.75,2000,31337,random,,,,1815,185,4366,7644
+every_quarter_week__year_plan_80__9_weeks,every_quarter_week,year_plan_80,9,2000,31337,random,,,,1854,146,4397,7644
+every_quarter_week__year_plan_80__9.25_weeks,every_quarter_week,year_plan_80,9.25,2000,31337,random,,,,1872,128,4332,7644
+every_quarter_week__year_plan_80__9.5_weeks,every_quarter_week,year_plan_80,9.5,2000,31337,random,,,,1897,103,4316,7644
+every_quarter_week__year_plan_80__9.75_weeks,every_quarter_week,year_plan_80,9.75,2000,31337,random,,,,1877,123,4316,7644
+every_quarter_week__year_plan_80__10_weeks,every_quarter_week,year_plan_80,10,2000,31337,random,,,,1919,81,4789,7644
+every_quarter_week__year_plan_80__10.25_weeks,every_quarter_week,year_plan_80,10.25,2000,31337,random,,,,1429,571,4470,7644
+every_quarter_week__year_plan_80__10.5_weeks,every_quarter_week,year_plan_80,10.5,2000,31337,random,,,,1946,54,4496,7644
+every_quarter_week__year_plan_80__10.75_weeks,every_quarter_week,year_plan_80,10.75,2000,31337,random,,,,1942,58,6731,7644
+every_quarter_week__year_plan_80__11_weeks,every_quarter_week,year_plan_80,11,2000,31337,random,,,,1955,45,4776,7644
+every_quarter_week__year_plan_80__11.25_weeks,every_quarter_week,year_plan_80,11.25,2000,31337,random,,,,1967,33,4556,7644
+every_quarter_week__year_plan_80__11.5_weeks,every_quarter_week,year_plan_80,11.5,2000,31337,random,,,,1964,36,5824,7644
+every_quarter_week__year_plan_80__11.75_weeks,every_quarter_week,year_plan_80,11.75,2000,31337,random,,,,1965,35,6179,7644
+every_quarter_week__year_plan_80__12_weeks,every_quarter_week,year_plan_80,12,2000,31337,random,,,,1977,23,5089,7644
+every_quarter_week__year_plan_80__12.25_weeks,every_quarter_week,year_plan_80,12.25,2000,31337,random,,,,1974,26,6788,7644
+every_quarter_week__year_plan_80__12.5_weeks,every_quarter_week,year_plan_80,12.5,2000,31337,random,,,,1986,14,6329,7644
+every_quarter_week__year_plan_80__12.75_weeks,every_quarter_week,year_plan_80,12.75,2000,31337,random,,,,1982,18,6090,7644
+every_quarter_week__year_plan_80__13_weeks,every_quarter_week,year_plan_80,13,2000,31337,random,,,,1727,273,6683,7644
+every_quarter_week__year_plan_80__13.25_weeks,every_quarter_week,year_plan_80,13.25,2000,31337,random,,,,1988,12,5959,7644
+every_quarter_week__year_plan_80__13.5_weeks,every_quarter_week,year_plan_80,13.5,2000,31337,random,,,,1980,20,7097,7644
+every_quarter_week__year_plan_80__13.75_weeks,every_quarter_week,year_plan_80,13.75,2000,31337,random,,,,1993,7,7133,7644
+every_quarter_week__year_plan_80__14_weeks,every_quarter_week,year_plan_80,14,2000,31337,random,,,,1997,3,7237,7644
+every_quarter_week__year_plan_80__14.25_weeks,every_quarter_week,year_plan_80,14.25,2000,31337,random,,,,1995,5,7238,7644
+every_quarter_week__year_plan_80__14.5_weeks,every_quarter_week,year_plan_80,14.5,2000,31337,random,,,,1981,19,7262,7644
+every_quarter_week__year_plan_80__14.75_weeks,every_quarter_week,year_plan_80,14.75,2000,31337,random,,,,1999,1,7260,7644
+every_quarter_week__year_plan_80__15_weeks,every_quarter_week,year_plan_80,15,2000,31337,random,,,,1997,3,7274,7644
+every_quarter_week__year_plan_80__15.25_weeks,every_quarter_week,year_plan_80,15.25,2000,31337,random,,,,1996,4,5456,7644
+every_quarter_week__year_plan_80__15.5_weeks,every_quarter_week,year_plan_80,15.5,2000,31337,random,,,,1991,9,7411,7644
+every_quarter_week__year_plan_80__15.75_weeks,every_quarter_week,year_plan_80,15.75,2000,31337,random,,,,1999,1,7414,7644
+every_quarter_week__year_plan_80__16_weeks,every_quarter_week,year_plan_80,16,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__16.25_weeks,every_quarter_week,year_plan_80,16.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__16.5_weeks,every_quarter_week,year_plan_80,16.5,2000,31337,random,,,,1998,2,7616,7644
+every_quarter_week__year_plan_80__16.75_weeks,every_quarter_week,year_plan_80,16.75,2000,31337,random,,,,1897,103,7194,7644
+every_quarter_week__year_plan_80__17_weeks,every_quarter_week,year_plan_80,17,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__17.25_weeks,every_quarter_week,year_plan_80,17.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__17.5_weeks,every_quarter_week,year_plan_80,17.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__17.75_weeks,every_quarter_week,year_plan_80,17.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__18_weeks,every_quarter_week,year_plan_80,18,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__18.25_weeks,every_quarter_week,year_plan_80,18.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__18.5_weeks,every_quarter_week,year_plan_80,18.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__18.75_weeks,every_quarter_week,year_plan_80,18.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__19_weeks,every_quarter_week,year_plan_80,19,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__19.25_weeks,every_quarter_week,year_plan_80,19.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__19.5_weeks,every_quarter_week,year_plan_80,19.5,2000,31337,random,,,,1952,48,7581,7644
+every_quarter_week__year_plan_80__19.75_weeks,every_quarter_week,year_plan_80,19.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__20_weeks,every_quarter_week,year_plan_80,20,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__20.25_weeks,every_quarter_week,year_plan_80,20.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__20.5_weeks,every_quarter_week,year_plan_80,20.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__20.75_weeks,every_quarter_week,year_plan_80,20.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__21_weeks,every_quarter_week,year_plan_80,21,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__21.25_weeks,every_quarter_week,year_plan_80,21.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__21.5_weeks,every_quarter_week,year_plan_80,21.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__21.75_weeks,every_quarter_week,year_plan_80,21.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__22_weeks,every_quarter_week,year_plan_80,22,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__22.25_weeks,every_quarter_week,year_plan_80,22.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__22.5_weeks,every_quarter_week,year_plan_80,22.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__22.75_weeks,every_quarter_week,year_plan_80,22.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__23_weeks,every_quarter_week,year_plan_80,23,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__23.25_weeks,every_quarter_week,year_plan_80,23.25,2000,31337,random,,,,1993,7,7601,7644
+every_quarter_week__year_plan_80__23.5_weeks,every_quarter_week,year_plan_80,23.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__23.75_weeks,every_quarter_week,year_plan_80,23.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__24_weeks,every_quarter_week,year_plan_80,24,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__24.25_weeks,every_quarter_week,year_plan_80,24.25,2000,31337,random,,,,1999,1,7606,7644
+every_quarter_week__year_plan_80__24.5_weeks,every_quarter_week,year_plan_80,24.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__24.75_weeks,every_quarter_week,year_plan_80,24.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__25_weeks,every_quarter_week,year_plan_80,25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__25.25_weeks,every_quarter_week,year_plan_80,25.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__25.5_weeks,every_quarter_week,year_plan_80,25.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__25.75_weeks,every_quarter_week,year_plan_80,25.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__26_weeks,every_quarter_week,year_plan_80,26,2000,31337,random,,,,1999,1,7614,7644
+every_quarter_week__year_plan_80__26.25_weeks,every_quarter_week,year_plan_80,26.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__26.5_weeks,every_quarter_week,year_plan_80,26.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__26.75_weeks,every_quarter_week,year_plan_80,26.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__27_weeks,every_quarter_week,year_plan_80,27,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__27.25_weeks,every_quarter_week,year_plan_80,27.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__27.5_weeks,every_quarter_week,year_plan_80,27.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__27.75_weeks,every_quarter_week,year_plan_80,27.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__28_weeks,every_quarter_week,year_plan_80,28,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__28.25_weeks,every_quarter_week,year_plan_80,28.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__28.5_weeks,every_quarter_week,year_plan_80,28.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__28.75_weeks,every_quarter_week,year_plan_80,28.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__29_weeks,every_quarter_week,year_plan_80,29,2000,31337,random,,,,1999,1,7611,7644
+every_quarter_week__year_plan_80__29.25_weeks,every_quarter_week,year_plan_80,29.25,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__29.5_weeks,every_quarter_week,year_plan_80,29.5,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__29.75_weeks,every_quarter_week,year_plan_80,29.75,2000,31337,random,,,,2000,0,,7644
+every_quarter_week__year_plan_80__30_weeks,every_quarter_week,year_plan_80,30,2000,31337,random,,,,2000,0,,7644
+steam_ranges__year_plan_80__12.75_weeks,steam_ranges,year_plan_80,12.75,10000,777,random,,,,9929,71,4498,7644
+steam_ranges__year_plan_80__13.25_weeks,steam_ranges,year_plan_80,13.25,10000,777,random,,,,9948,52,5209,7644
+steam_ranges__year_plan_80__16.5_weeks,steam_ranges,year_plan_80,16.5,10000,777,random,,,,9986,14,5524,7644
+steam_ranges__year_plan_80__16.75_weeks,steam_ranges,year_plan_80,16.75,10000,777,random,,,,9477,523,7402,7644
+steam_ranges__year_plan_80__19.25_weeks,steam_ranges,year_plan_80,19.25,10000,777,random,,,,9999,1,5278,7644
+steam_ranges__year_plan_80__19.5_weeks,steam_ranges,year_plan_80,19.5,10000,777,random,,,,9808,192,7565,7644
+steam_ranges__year_plan_80__19.75_weeks,steam_ranges,year_plan_80,19.75,10000,777,random,,,,10000,0,,7644
+steam_ranges__year_plan_80__23_weeks,steam_ranges,year_plan_80,23,10000,777,random,,,,10000,0,,7644
+steam_ranges__year_plan_80__23.25_weeks,steam_ranges,year_plan_80,23.25,10000,777,random,,,,9957,43,7589,7644
+steam_ranges__year_plan_80__23.5_weeks,steam_ranges,year_plan_80,23.5,10000,777,random,,,,10000,0,,7644
+steam_ranges__year_plan_80__26.95_weeks,steam_ranges,year_plan_80,26.95,10000,777,random,,,,9992,8,7597,7644
+steam_ranges__year_plan_80__29.75_weeks,steam_ranges,year_plan_80,29.75,10000,777,random,,,,10000,0,,7644
+palay__year_plan_80__13.5_weeks,palay,year_plan_80,13.5,10000,2026,random,,,,9926,74,4615,7644
+palay__year_plan_80__14.25_weeks,palay,year_plan_80,14.25,10000,2026,random,,,,9974,26,4731,7644
+palay__year_plan_80__14.5_weeks,palay,year_plan_80,14.5,10000,2026,random,,,,9869,131,6902,7644
+palay__year_plan_80__14.75_weeks,palay,year_plan_80,14.75,10000,2026,random,,,,9982,18,5411,7644
+palay__year_plan_80__15.5_weeks,palay,year_plan_80,15.5,10000,2026,random,,,,9936,64,5500,7644
+rounds__year_plan_80__1_weeks,rounds,year_plan_80,1,1,1,rounds,,,,1,0,,7644
+rounds__year_plan_80__0.9_weeks,rounds,year_plan_80,0.9,1,1,rounds,,,,0,1,86,7644
+rounds__year_plan_240__1_weeks,rounds,year_plan_240,1,1,1,rounds,,,,1,0,,23816
+electricity_first_steam_last__year_plan_80__48.3_weeks,electricity_first_steam_last,year_plan_80,48.3,1,99,random,Electricity,Steam,,0,1,7592,7644
+electricity_first_steam_last__year_plan_240__48.3_weeks,electricity_first_steam_last,year_plan_240,48.3,1,99,random,Electricity,Steam,,0,1,23764,23816
+water_supply_last__year_plan_80__51.85_weeks,water_supply_last,year_plan_80,51.85,5,7,random,,Water supply,,0,5,7592,7644
+water_supply_last__year_plan_240__51.85_weeks,water_supply_last,year_plan_240,51.85,5,7,random,,Water supply,,0,5,23764,23816
+water_supply_last__year_plan_80__1_weeks,water_supply_last,year_plan_80,1,5,7,random,,Water supply,,0,5,3569,7644
+water_supply_last__year_plan_80__1.25_weeks,water_supply_last,year_plan_80,1.25,5,7,random,,Water supply,,0,5,3572,7644
+water_supply_last__year_plan_80__1.5_weeks,water_supply_last,year_plan_80,1.5,5,7,random,,Water supply,,0,5,3613,7644
+water_supply_last__year_plan_80__1.75_weeks,water_supply_last,year_plan_80,1.75,5,7,random,,Water supply,,0,5,3618,7644
+water_supply_last__year_plan_80__2_weeks,water_supply_last,year_plan_80,2,5,7,random,,Water supply,,0,5,3627,7644
+water_supply_last__year_plan_80__2.25_weeks,water_supply_last,year_plan_80,2.25,5,7,random,,Water supply,,0,5,3684,7644
+water_supply_last__year_plan_80__2.5_weeks,water_supply_last,year_plan_80,2.5,5,7,random,,Water supply,,0,5,3687,7644
+water_supply_last__year_plan_80__2.75_weeks,water_supply_last,year_plan_80,2.75,5,7,random,,Water supply,,0,5,3693,7644
+water_supply_last__year_plan_80__3_weeks,water_supply_last,year_plan_80,3,5,7,random,,Water supply,,0,5,3681,7644
+water_supply_last__year_plan_80__3.25_weeks,water_supply_last,year_plan_80,3.25,5,7,random,,Water supply,,0,5,3745,7644
+water_supply_last__year_plan_80__3.5_weeks,water_supply_last,year_plan_80,3.5,5,7,random,,Water supply,,0,5,3772,7644
+water_supply_last__year_plan_80__3.75_weeks,water_supply_last,year_plan_80,3.75,5,7,random,,Water supply,,0,5,3772,7644
+water_supply_last__year_plan_80__4_weeks,water_supply_last,year_plan_80,4,5,7,random,,Water supply,,0,5,3816,7644
+water_supply_last__year_plan_80__4.25_weeks,water_supply_last,year_plan_80,4.25,5,7,random,,Water supply,,0,5,3816,7644
+water_supply_last__year_plan_80__4.5_weeks,water_supply_last,year_plan_80,4.5,5,7,random,,Water supply,,0,5,3825,7644
+water_supply_last__year_plan_80__4.75_weeks,water_supply_last,year_plan_80,4.75,5,7,random,,Water supply,,0,5,3844,7644
+water_supply_last__year_plan_80__5_weeks,water_supply_last,year_plan_80,5,5,7,random,,Water supply,,0,5,3874,7644
+water_supply_last__year_plan_80__5.25_weeks,water_supply_last,year_plan_80,5.25,5,7,random,,Water supply,,0,5,3913,7644
+water_supply_last__year_plan_80__5.5_weeks,water_supply_last,year_plan_80,5.5,5,7,random,,Water supply,,0,5,3930,7644
+water_supply_last__year_plan_80__5.75_weeks,water_supply_last,year_plan_80,5.75,5,7,random,,Water supply,,0,5,3941,7644
+water_supply_last__year_plan_80__6_weeks,water_supply_last,year_plan_80,6,5,7,random,,Water supply,,0,5,3931,7644
+water_supply_last__year_plan_80__6.25_weeks,water_supply_last,year_plan_80,6.25,5,7,random,,Water supply,,0,5,3959,7644
+water_supply_last__year_plan_80__6.5_weeks,water_supply_last,year_plan_80,6.5,5,7,random,,Water supply,,0,5,3998,7644
+water_supply_last__year_plan_80__6.75_weeks,water_supply_last,year_plan_80,6.75,5,7,random,,Water supply,,0,5,4011,7644
+water_supply_last__year_plan_80__7_weeks,water_supply_last,year_plan_80,7,5,7,random,,Water supply,,0,5,4023,7644
+water_supply_last__year_plan_80__7.25_weeks,water_supply_last,year_plan_80,7.25,5,7,random,,Water supply,,0,5,4045,7644
+water_supply_last__year_plan_80__7.5_weeks,water_supply_last,year_plan_80,7.5,5,7,random,,Water supply,,0,5,4058,7644
+water_supply_last__year_plan_80__7.75_weeks,water_supply_last,year_plan_80,7.75,5,7,random,,Water supply,,0,5,4076,7644
+water_supply_last__year_plan_80__8_weeks,water_supply_last,year_plan_80,8,5,7,random,,Water supply,,0,5,4123,7644
+water_supply_last__year_plan_80__8.25_weeks,water_supply_last,year_plan_80,8.25,5,7,random,,Water supply,,0,5,4122,7644
+water_supply_last__year_plan_80__8.5_weeks,water_supply_last,year_plan_80,8.5,5,7,random,,Water supply,,0,5,4114,7644
+water_supply_last__year_plan_80__8.75_weeks,water_supply_last,year_plan_80,8.75,5,7,random,,Water supply,,0,5,4153,7644
+water_supply_last__year_plan_80__9_weeks,water_supply_last,year_plan_80,9,5,7,random,,Water supply,,0,5,4180,7644
+water_supply_last__year_plan_80__9.25_weeks,water_supply_last,year_plan_80,9.25,5,7,random,,Water supply,,0,5,4166,7644
+water_supply_last__year_plan_80__9.5_weeks,water_supply_last,year_plan_80,9.5,5,7,random,,Water supply,,0,5,4193,7644
+water_supply_last__year_plan_80__9.75_weeks,water_supply_last,year_plan_80,9.75,5,7,random,,Water supply,,0,5,4205,7644
+water_supply_last__year_plan_80__10_weeks,water_supply_last,year_plan_80,10,5,7,random,,Water supply,,0,5,4196,7644
+water_supply_last__year_plan_80__10.25_weeks,water_supply_last,year_plan_80,10.25,5,7,random,,Water supply,,0,5,4213,7644
+water_supply_last__year_plan_80__10.5_weeks,water_supply_last,year_plan_80,10.5,5,7,random,,Water supply,,0,5,4214,7644
+water_supply_last__year_plan_80__10.75_weeks,water_supply_last,year_plan_80,10.75,5,7,random,,Water supply,,0,5,4240,7644
+water_supply_last__year_plan_80__11_weeks,water_supply_last,year_plan_80,11,5,7,random,,Water supply,,0,5,4253,7644
+water_supply_last__year_plan_80__11.25_weeks,water_supply_last,year_plan_80,11.25,5,7,random,,Water supply,,0,5,4284,7644
+water_supply_last__year_plan_80__11.5_weeks,water_supply_last,year_plan_80,11.5,5,7,random,,Water supply,,0,5,4272,7644
+water_supply_last__year_plan_80__11.75_weeks,water_supply_last,year_plan_80,11.75,5,7,random,,Water supply,,0,5,4293,7644
+water_supply_last__year_plan_80__12_weeks,water_supply_last,year_plan_80,12,5,7,random,,Water supply,,0,5,4345,7644
+water_supply_last__year_plan_80__12.25_weeks,water_supply_last,year_plan_80,12.25,5,7,random,,Water supply,,0,5,4349,7644
+water_supply_last__year_plan_80__12.5_weeks,water_supply_last,year_plan_80,12.5,5,7,random,,Water supply,,0,5,4400,7644
+water_supply_last__year_plan_80__12.75_weeks,water_supply_last,year_plan_80,12.75,5,7,random,,Water supply,,0,5,4411,7644
+water_supply_last__year_plan_80__13_weeks,water_supply_last,year_plan_80,13,5,7,random,,Water supply,,0,5,4451,7644
+water_supply_last__year_plan_80__13.25_weeks,water_supply_last,year_plan_80,13.25,5,7,random,,Water supply,,0,5,4467,7644
+water_supply_last__year_plan_80__13.5_weeks,water_supply_last,year_plan_80,13.5,5,7,random,,Water supply,,0,5,4500,7644
+water_supply_last__year_plan_80__13.75_weeks,water_supply_last,year_plan_80,13.75,5,7,random,,Water supply,,0,5,4488,7644
+water_supply_last__year_plan_80__14_weeks,water_supply_last,year_plan_80,14,5,7,random,,Water supply,,0,5,4524,7644
+water_supply_last__year_plan_80__14.25_weeks,water_supply_last,year_plan_80,14.25,5,7,random,,Water supply,,0,5,4551,7644
+water_supply_last__year_plan_80__14.5_weeks,water_supply_last,year_plan_80,14.5,5,7,random,,Water supply,,0,5,4559,7644
+water_supply_last__year_plan_80__14.75_weeks,water_supply_last,year_plan_80,14.75,5,7,random,,Water supply,,0,5,4585,7644
+water_supply_last__year_plan_80__15_weeks,water_supply_last,year_plan_80,15,5,7,random,,Water supply,,0,5,4600,7644
+water_supply_last__year_plan_80__15.25_weeks,water_supply_last,year_plan_80,15.25,5,7,random,,Water supply,,0,5,4616,7644
+water_supply_last__year_plan_80__15.5_weeks,water_supply_last,year_plan_80,15.5,5,7,random,,Water supply,,0,5,4609,7644
+water_supply_last__year_plan_80__15.75_weeks,water_supply_last,year_plan_80,15.75,5,7,random,,Water supply,,0,5,4684,7644
+water_supply_last__year_plan_80__16_weeks,water_supply_last,year_plan_80,16,5,7,random,,Water supply,,0,5,4710,7644
+water_supply_last__year_plan_80__16.25_weeks,water_supply_last,year_plan_80,16.25,5,7,random,,Water supply,,0,5,4713,7644
+water_supply_last__year_plan_80__16.5_weeks,water_supply_last,year_plan_80,16.5,5,7,random,,Water supply,,0,5,4720,7644
+water_supply_last__year_plan_80__16.75_weeks,water_supply_last,year_plan_80,16.75,5,7,random,,Water supply,,0,5,4766,7644
+water_supply_last__year_plan_80__17_weeks,water_supply_last,year_plan_80,17,5,7,random,,Water supply,,0,5,4774,7644
+water_supply_last__year_plan_80__17.25_weeks,water_supply_last,year_plan_80,17.25,5,7,random,,Water supply,,0,5,4814,7644
+water_supply_last__year_plan_80__17.5_weeks,water_supply_last,year_plan_80,17.5,5,7,random,,Water supply,,0,5,4848,7644
+water_supply_last__year_plan_80__17.75_weeks,water_supply_last,year_plan_80,17.75,5,7,random,,Water supply,,0,5,4867,7644
+water_supply_last__year_plan_80__18_weeks,water_supply_last,year_plan_80,18,5,7,random,,Water supply,,0,5,4865,7644
+water_supply_last__year_plan_80__18.25_weeks,water_supply_last,year_plan_80,18.25,5,7,random,,Water supply,,0,5,4867,7644
+water_supply_last__year_plan_80__18.5_weeks,water_supply_last,year_plan_80,18.5,5,7,random,,Water supply,,0,5,4898,7644
+water_supply_last__year_plan_80__18.75_weeks,water_supply_last,year_plan_80,18.75,5,7,random,,Water supply,,0,5,4932,7644
+water_supply_last__year_plan_80__19_weeks,water_supply_last,year_plan_80,19,5,7,random,,Water supply,,0,5,4973,7644
+water_supply_last__year_plan_80__19.25_weeks,water_supply_last,year_plan_80,19.25,5,7,random,,Water supply,,0,5,4980,7644
+water_supply_last__year_plan_80__19.5_weeks,water_supply_last,year_plan_80,19.5,5,7,random,,Water supply,,0,5,4978,7644
+water_supply_last__year_plan_80__19.75_weeks,water_supply_last,year_plan_80,19.75,5,7,random,,Water supply,,0,5,4989,7644
+water_supply_last__year_plan_80__20_weeks,water_supply_last,year_plan_80,20,5,7,random,,Water supply,,0,5,4993,7644
+water_supply_last__year_plan_80__20.25_weeks,water_supply_last,year_plan_80,20.25,5,7,random,,Water supply,,0,5,5030,7644
+water_supply_last__year_plan_80__20.5_weeks,water_supply_last,year_plan_80,20.5,5,7,random,,Water supply,,0,5,5049,7644
+water_supply_last__year_plan_80__20.75_weeks,water_supply_last,year_plan_80,20.75,5,7,random,,Water supply,,0,5,5082,7644
+water_supply_last__year_plan_80__21_weeks,water_supply_last,year_plan_80,21,5,7,random,,Water supply,,0,5,5099,7644
+water_supply_last__year_plan_80__21.25_weeks,water_supply_last,year_plan_80,21.25,5,7,random,,Water supply,,0,5,5116,7644
+water_supply_last__year_plan_80__21.5_weeks,water_supply_last,year_plan_80,21.5,5,7,random,,Water supply,,0,5,5161,7644
+water_supply_last__year_plan_80__21.75_weeks,water_supply_last,year_plan_80,21.75,5,7,random,,Water supply,,0,5,5171,7644
+water_supply_last__year_plan_80__22_weeks,water_supply_last,year_plan_80,22,5,7,random,,Water supply,,0,5,5165,7644
+water_supply_last__year_plan_80__22.25_weeks,water_supply_last,year_plan_80,22.25,5,7,random,,Water supply,,0,5,5212,7644
+water_supply_last__year_plan_80__22.5_weeks,water_supply_last,year_plan_80,22.5,5,7,random,,Water supply,,0,5,5226,7644
+water_supply_last__year_plan_80__22.75_weeks,water_supply_last,year_plan_80,22.75,5,7,random,,Water supply,,0,5,5231,7644
+water_supply_last__year_plan_80__23_weeks,water_supply_last,year_plan_80,23,5,7,random,,Water supply,,0,5,5260,7644
+water_supply_last__year_plan_80__23.25_weeks,water_supply_last,year_plan_80,23.25,5,7,random,,Water supply,,0,5,5266,7644
+water_supply_last__year_plan_80__23.5_weeks,water_supply_last,year_plan_80,23.5,5,7,random,,Water supply,,0,5,5268,7644
+water_supply_last__year_plan_80__23.75_weeks,water_supply_last,year_plan_80,23.75,5,7,random,,Water supply,,0,5,5274,7644
+water_supply_last__year_plan_80__24_weeks,water_supply_last,year_plan_80,24,5,7,random,,Water supply,,0,5,5292,7644
+water_supply_last__year_plan_80__24.25_weeks,water_supply_last,year_plan_80,24.25,5,7,random,,Water supply,,0,5,5293,7644
+water_supply_last__year_plan_80__24.5_weeks,water_supply_last,year_plan_80,24.5,5,7,random,,Water supply,,0,5,5311,7644
+water_supply_last__year_plan_80__24.75_weeks,water_supply_last,year_plan_80,24.75,5,7,random,,Water supply,,0,5,5323,7644
+water_supply_last__year_plan_80__25_weeks,water_supply_last,year_plan_80,25,5,7,random,,Water supply,,0,5,5359,7644
+water_supply_last__year_plan_80__25.25_weeks,water_supply_last,year_plan_80,25.25,5,7,random,,Water supply,,0,5,5424,7644
+water_supply_last__year_plan_80__25.5_weeks,water_supply_last,year_plan_80,25.5,5,7,random,,Water supply,,0,5,5449,7644
+water_supply_last__year_plan_80__25.75_weeks,water_supply_last,year_plan_80,25.75,5,7,random,,Water supply,,0,5,5450,7644
+water_supply_last__year_plan_80__26_weeks,water_supply_last,year_plan_80,26,5,7,random,,Water supply,,0,5,5449,7644
+water_supply_last__year_plan_80__26.25_weeks,water_supply_last,year_plan_80,26.25,5,7,random,,Water supply,,0,5,5481,7644
+water_supply_last__year_plan_80__26.5_weeks,water_supply_last,year_plan_80,26.5,5,7,random,,Water supply,,0,5,5471,7644
+water_supply_last__year_plan_80__26.75_weeks,water_supply_last,year_plan_80,26.75,5,7,random,,Water supply,,0,5,5504,7644
+water_supply_last__year_plan_80__27_weeks,water_supply_last,year_plan_80,27,5,7,random,,Water supply,,0,5,5533,7644
+water_supply_last__year_plan_80__27.25_weeks,water_supply_last,year_plan_80,27.25,5,7,random,,Water supply,,0,5,5582,7644
+water_supply_last__year_plan_80__27.5_weeks,water_supply_last,year_plan_80,27.5,5,7,random,,Water supply,,0,5,5596,7644
+water_supply_last__year_plan_80__27.75_weeks,water_supply_last,year_plan_80,27.75,5,7,random,,Water supply,,0,5,5605,7644
+water_supply_last__year_plan_80__28_weeks,water_supply_last,year_plan_80,28,5,7,random,,Water supply,,0,5,5648,7644
+water_supply_last__year_plan_80__28.25_weeks,water_supply_last,year_plan_80,28.25,5,7,random,,Water supply,,0,5,5676,7644
+water_supply_last__year_plan_80__28.5_weeks,water_supply_last,year_plan_80,28.5,5,7,random,,Water supply,,0,5,5658,7644
+water_supply_last__year_plan_80__28.75_weeks,water_supply_last,year_plan_80,28.75,5,7,random,,Water supply,,0,5,5700,7644
+water_supply_last__year_plan_80__29_weeks,water_supply_last,year_plan_80,29,5,7,random,,Water supply,,0,5,5724,7644
+water_supply_last__year_plan_80__29.25_weeks,water_supply_last,year_plan_80,29.25,5,7,random,,Water supply,,0,5,5742,7644
+water_supply_last__year_plan_80__29.5_weeks,water_supply_last,year_plan_80,29.5,5,7,random,,Water supply,,0,5,5769,7644
+water_supply_last__year_plan_80__29.75_weeks,water_supply_last,year_plan_80,29.75,5,7,random,,Water supply,,0,5,5773,7644
+water_supply_last__year_plan_80__30_weeks,water_supply_last,year_plan_80,30,5,7,random,,Water supply,,0,5,5800,7644
+water_supply_last__year_plan_80__30.25_weeks,water_supply_last,year_plan_80,30.25,5,7,random,,Water supply,,0,5,5835,7644
+water_supply_last__year_plan_80__30.5_weeks,water_supply_last,year_plan_80,30.5,5,7,random,,Water supply,,0,5,5848,7644
+water_supply_last__year_plan_80__30.75_weeks,water_supply_last,year_plan_80,30.75,5,7,random,,Water supply,,0,5,5865,7644
+water_supply_last__year_plan_80__31_weeks,water_supply_last,year_plan_80,31,5,7,random,,Water supply,,0,5,5882,7644
+water_supply_last__year_plan_80__31.25_weeks,water_supply_last,year_plan_80,31.25,5,7,random,,Water supply,,0,5,5885,7644
+water_supply_last__year_plan_80__31.5_weeks,water_supply_last,year_plan_80,31.5,5,7,random,,Water supply,,0,5,5904,7644
+water_supply_last__year_plan_80__31.75_weeks,water_supply_last,year_plan_80,31.75,5,7,random,,Water supply,,0,5,5911,7644
+water_supply_last__year_plan_80__32_weeks,water_supply_last,year_plan_80,32,5,7,random,,Water supply,,0,5,5893,7644
+water_supply_last__year_plan_80__32.25_weeks,water_supply_last,year_plan_80,32.25,5,7,random,,Water supply,,0,5,5880,7644
+water_supply_last__year_plan_80__32.5_weeks,water_supply_last,year_plan_80,32.5,5,7,random,,Water supply,,0,5,5921,7644
+water_supply_last__year_plan_80__32.75_weeks,water_supply_last,year_plan_80,32.75,5,7,random,,Water supply,,0,5,5953,7644
+water_supply_last__year_plan_80__33_weeks,water_supply_last,year_plan_80,33,5,7,random,,Water supply,,0,5,5976,7644
+water_supply_last__year_plan_80__33.25_weeks,water_supply_last,year_plan_80,33.25,5,7,random,,Water supply,,0,5,6065,7644
+water_supply_last__year_plan_80__33.5_weeks,water_supply_last,year_plan_80,33.5,5,7,random,,Water supply,,0,5,6078,7644
+water_supply_last__year_plan_80__33.75_weeks,water_supply_last,year_plan_80,33.75,5,7,random,,Water supply,,0,5,6094,7644
+water_supply_last__year_plan_80__34_weeks,water_supply_last,year_plan_80,34,5,7,random,,Water supply,,0,5,6127,7644
+water_supply_last__year_plan_80__34.25_weeks,water_supply_last,year_plan_80,34.25,5,7,random,,Water supply,,0,5,6116,7644
+water_supply_last__year_plan_80__34.5_weeks,water_supply_last,year_plan_80,34.5,5,7,random,,Water supply,,0,5,6160,7644
+water_supply_last__year_plan_80__34.75_weeks,water_supply_last,year_plan_80,34.75,5,7,random,,Water supply,,0,5,6183,7644
+water_supply_last__year_plan_80__35_weeks,water_supply_last,year_plan_80,35,5,7,random,,Water supply,,0,5,6201,7644
+water_supply_last__year_plan_80__35.25_weeks,water_supply_last,year_plan_80,35.25,5,7,random,,Water supply,,0,5,6209,7644
+water_supply_last__year_plan_80__35.5_weeks,water_supply_last,year_plan_80,35.5,5,7,random,,Water supply,,0,5,6230,7644
+water_supply_last__year_plan_80__35.75_weeks,water_supply_last,year_plan_80,35.75,5,7,random,,Water supply,,0,5,6266,7644
+water_supply_last__year_plan_80__36_weeks,water_supply_last,year_plan_80,36,5,7,random,,Water supply,,0,5,6256,7644
+water_supply_last__year_plan_80__36.25_weeks,water_supply_last,year_plan_80,36.25,5,7,random,,Water supply,,0,5,6251,7644
+water_supply_last__year_plan_80__36.5_weeks,water_supply_last,year_plan_80,36.5,5,7,random,,Water supply,,0,5,6265,7644
+water_supply_last__year_plan_80__36.75_weeks,water_supply_last,year_plan_80,36.75,5,7,random,,Water supply,,0,5,6273,7644
+water_supply_last__year_plan_80__37_weeks,water_supply_last,year_plan_80,37,5,7,random,,Water supply,,0,5,6343,7644
+water_supply_last__year_plan_80__37.25_weeks,water_supply_last,year_plan_80,37.25,5,7,random,,Water supply,,0,5,6350,7644
+water_supply_last__year_plan_80__37.5_weeks,water_supply_last,year_plan_80,37.5,5,7,random,,Water supply,,0,5,6372,7644
+water_supply_last__year_plan_80__37.75_weeks,water_supply_last,year_plan_80,37.75,5,7,random,,Water supply,,0,5,6371,7644
+water_supply_last__year_plan_80__38_weeks,water_supply_last,year_plan_80,38,5,7,random,,Water supply,,0,5,6414,7644
+water_supply_last__year_plan_80__38.25_weeks,water_supply_last,year_plan_80,38.25,5,7,random,,Water supply,,0,5,6437,7644
+water_supply_last__year_plan_80__38.5_weeks,water_supply_last,year_plan_80,38.5,5,7,random,,Water supply,,0,5,6485,7644
+water_supply_last__year_plan_80__38.75_weeks,water_supply_last,year_plan_80,38.75,5,7,random,,Water supply,,0,5,6446,7644
+water_supply_last__year_plan_80__39_weeks,water_supply_last,year_plan_80,39,5,7,random,,Water supply,,0,5,6455,7644
+water_supply_last__year_plan_80__39.25_weeks,water_supply_last,year_plan_80,39.25,5,7,random,,Water supply,,0,5,6504,7644
+water_supply_last__year_plan_80__39.5_weeks,water_supply_last,year_plan_80,39.5,5,7,random,,Water supply,,0,5,6533,7644
+water_supply_last__year_plan_80__39.75_weeks,water_supply_last,year_plan_80,39.75,5,7,random,,Water supply,,0,5,6567,7644
+water_supply_last__year_plan_80__40_weeks,water_supply_last,year_plan_80,40,5,7,random,,Water supply,,0,5,6605,7644
+water_supply_last__year_plan_80__40.25_weeks,water_supply_last,year_plan_80,40.25,5,7,random,,Water supply,,0,5,6647,7644
+water_supply_last__year_plan_80__40.5_weeks,water_supply_last,year_plan_80,40.5,5,7,random,,Water supply,,0,5,6675,7644
+water_supply_last__year_plan_80__40.75_weeks,water_supply_last,year_plan_80,40.75,5,7,random,,Water supply,,0,5,6679,7644
+water_supply_last__year_plan_80__41_weeks,water_supply_last,year_plan_80,41,5,7,random,,Water supply,,0,5,6699,7644
+water_supply_last__year_plan_80__41.25_weeks,water_supply_last,year_plan_80,41.25,5,7,random,,Water supply,,0,5,6698,7644
+water_supply_last__year_plan_80__41.5_weeks,water_supply_last,year_plan_80,41.5,5,7,random,,Water supply,,0,5,6737,7644
+water_supply_last__year_plan_80__41.75_weeks,water_supply_last,year_plan_80,41.75,5,7,random,,Water supply,,0,5,6756,7644
+water_supply_last__year_plan_80__42_weeks,water_supply_last,year_plan_80,42,5,7,random,,Water supply,,0,5,6748,7644
+water_supply_last__year_plan_80__42.25_weeks,water_supply_last,year_plan_80,42.25,5,7,random,,Water supply,,0,5,6753,7644
+water_supply_last__year_plan_80__42.5_weeks,water_supply_last,year_plan_80,42.5,5,7,random,,Water supply,,0,5,6806,7644
+water_supply_last__year_plan_80__42.75_weeks,water_supply_last,year_plan_80,42.75,5,7,random,,Water supply,,0,5,6785,7644
+water_supply_last__year_plan_80__43_weeks,water_supply_last,year_plan_80,43,5,7,random,,Water supply,,0,5,6800,7644
+water_supply_last__year_plan_80__43.25_weeks,water_supply_last,year_plan_80,43.25,5,7,random,,Water supply,,0,5,6831,7644
+water_supply_last__year_plan_80__43.5_weeks,water_supply_last,year_plan_80,43.5,5,7,random,,Water supply,,0,5,6814,7644
+water_supply_last__year_plan_80__43.75_weeks,water_supply_last,year_plan_80,43.75,5,7,random,,Water supply,,0,5,6872,7644
+water_supply_last__year_plan_80__44_weeks,water_supply_last,year_plan_80,44,5,7,random,,Water supply,,0,5,6936,7644
+water_supply_last__year_plan_80__44.25_weeks,water_supply_last,year_plan_80,44.25,5,7,random,,Water supply,,0,5,6910,7644
+water_supply_last__year_plan_80__44.5_weeks,water_supply_last,year_plan_80,44.5,5,7,random,,Water supply,,0,5,6973,7644
+water_supply_last__year_plan_80__44.75_weeks,water_supply_last,year_plan_80,44.75,5,7,random,,Water supply,,0,5,6963,7644
+water_supply_last__year_plan_80__45_weeks,water_supply_last,year_plan_80,45,5,7,random,,Water supply,,0,5,6999,7644
+water_supply_last__year_plan_80__45.25_weeks,water_supply_last,year_plan_80,45.25,5,7,random,,Water supply,,0,5,7037,7644
+water_supply_last__year_plan_80__45.5_weeks,water_supply_last,year_plan_80,45.5,5,7,random,,Water supply,,0,5,6982,7644
+water_supply_last__year_plan_80__45.75_weeks,water_supply_last,year_plan_80,45.75,5,7,random,,Water supply,,0,5,7046,7644
+water_supply_last__year_plan_80__46_weeks,water_supply_last,year_plan_80,46,5,7,random,,Water supply,,0,5,7075,7644
+water_supply_last__year_plan_80__46.25_weeks,water_supply_last,year_plan_80,46.25,5,7,random,,Water supply,,0,5,7065,7644
+water_supply_last__year_plan_80__46.5_weeks,water_supply_last,year_plan_80,46.5,5,7,random,,Water supply,,0,5,7098,7644
+water_supply_last__year_plan_80__46.75_weeks,water_supply_last,year_plan_80,46.75,5,7,random,,Water supply,,0,5,7130,7644
+water_supply_last__year_plan_80__47_weeks,water_supply_last,year_plan_80,47,5,7,random,,Water supply,,0,5,7184,7644
+water_supply_last__year_plan_80__47.25_weeks,water_supply_last,year_plan_80,47.25,5,7,random,,Water supply,,0,5,7143,7644
+water_supply_last__year_plan_80__47.5_weeks,water_supply_last,year_plan_80,47.5,5,7,random,,Water supply,,0,5,7174,7644
+water_supply_last__year_plan_80__47.75_weeks,water_supply_last,year_plan_80,47.75,5,7,random,,Water supply,,0,5,7114,7644
+water_supply_last__year_plan_80__48_weeks,water_supply_last,year_plan_80,48,5,7,random,,Water supply,,0,5,7227,7644
+water_supply_last__year_plan_80__48.25_weeks,water_supply_last,year_plan_80,48.25,5,7,random,,Water supply,,0,5,7171,7644
+water_supply_last__year_plan_80__48.5_weeks,water_supply_last,year_plan_80,48.5,5,7,random,,Water supply,,0,5,7177,7644
+water_supply_last__year_plan_80__48.75_weeks,water_supply_last,year_plan_80,48.75,5,7,random,,Water supply,,0,5,7288,7644
+water_supply_last__year_plan_80__49_weeks,water_supply_last,year_plan_80,49,5,7,random,,Water supply,,0,5,7280,7644
+water_supply_last__year_plan_80__49.25_weeks,water_supply_last,year_plan_80,49.25,5,7,random,,Water supply,,0,5,7313,7644
+water_supply_last__year_plan_80__49.5_weeks,water_supply_last,year_plan_80,49.5,5,7,random,,Water supply,,0,5,7292,7644
+water_supply_last__year_plan_80__49.75_weeks,water_supply_last,year_plan_80,49.75,5,7,random,,Water supply,,0,5,7317,7644
+water_supply_last__year_plan_80__50_weeks,water_supply_last,year_plan_80,50,5,7,random,,Water supply,,0,5,7385,7644
+water_supply_last__year_plan_80__50.25_weeks,water_supply_last,year_plan_80,50.25,5,7,random,,Water supply,,0,5,7419,7644
+water_supply_last__year_plan_80__50.5_weeks,water_supply_last,year_plan_80,50.5,5,7,random,,Water supply,,0,5,7426,7644
+water_supply_last__year_plan_80__50.75_weeks,water_supply_last,year_plan_80,50.75,5,7,random,,Water supply,,0,5,7426,7644
+water_supply_last__year_plan_80__51_weeks,water_supply_last,year_plan_80,51,5,7,random,,Water supply,,0,5,7460,7644
+water_supply_last__year_plan_80__51.25_weeks,water_supply_last,year_plan_80,51.25,5,7,random,,Water supply,,0,5,7525,7644
+water_supply_last__year_plan_80__51.5_weeks,water_supply_last,year_plan_80,51.5,5,7,random,,Water supply,,0,5,7554,7644
+water_supply_last__year_plan_80__51.75_weeks,water_supply_last,year_plan_80,51.75,5,7,random,,Water supply,,1,4,7569,7644

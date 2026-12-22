@@ -1,0 +1,10 @@
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}rL@{}}
+\toprule
+Rule & $w$ (weeks) & Result\\
+\midrule
+Rounds: every import delivery once, then every industry once, 52 times & 1 & Completes the year (7{,}644 firings)\\
+Electricity whenever it is enabled; Steam last & 48.3 & Deadlock after 7{,}592 firings: Steam has 52 batches left and needs 22{,}027 units of steam; 10{,}048 are in stock\\
+Water supply last & 51.85 & Deadlock after 7{,}592 firings: every other transition has fired all of its batches; Water supply has 52 batches left and needs 39{,}878 units of its product; 7{,}621 are in stock\\
+Water supply last, at every quarter week of stock & 1 to 51.75 & Deadlock at each of the 204 stocks\\
+\bottomrule
+\end{tabularx}
